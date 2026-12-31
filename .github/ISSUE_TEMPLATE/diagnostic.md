@@ -10,7 +10,7 @@ assignees: ""
 - Modell / Model:
 - Baujahr / Model year:
 - Steuergerätekennung / ECU ID:
-- KradScan-Version / Version:
+- Version von SDS Doctor / SDS Doctor version:
 - Adapter und COM-Port / Adapter and COM port:
 
 ## Beobachtung / Observation
