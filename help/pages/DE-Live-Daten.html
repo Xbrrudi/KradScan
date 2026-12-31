@@ -1,0 +1,64 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — DE-Live-Daten</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Live-Daten</h1>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Live-data.html">English</a> · <a href="DE-Diagnoseadapter.html">Zurück: Diagnoseadapter</a> · <a href="DE-Fehlerspeicher.html">Weiter: Fehlerspeicher</a></p>
+<h2>Messwerte lesen</h2>
+<p><strong>Übersicht</strong> zeigt die zuletzt empfangenen unterstützten Kernwerte. <strong>Live-Daten</strong> ergänzt eine Sensorwerttabelle und Messwertvergleiche. Je nach exakt erkanntem Profil können Drehzahl, Geschwindigkeit, Drosselklappenwinkel, Ansaugdruck, Temperatur, Batteriespannung, Gang oder weitere Signale vorhanden sein. Ein in der Tabelle aufgeführter Profilbestandteil ist noch kein am Fahrzeug verifizierter Messkanal.</p>
+<table>
+<thead>
+<tr>
+<th>Anzeige</th>
+<th>Übliche Einheit</th>
+<th>Bedeutung und Grenze</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drehzahl</td>
+<td>U/min</td>
+<td>Aus dem jeweiligen freigegebenen ECU-Feld berechnet</td>
+</tr>
+<tr>
+<td>Geschwindigkeit</td>
+<td>km/h</td>
+<td>Nur bei vorhandenem, unterstütztem SDS-Signal; C90 nicht zugesagt</td>
+</tr>
+<tr>
+<td>Drosselklappenwinkel</td>
+<td>°</td>
+<td>Profilbezogene Umrechnung, kein universeller Stellwert</td>
+</tr>
+<tr>
+<td>Ansaugdruck</td>
+<td>kPa</td>
+<td>Aus dem Profil; keine zusätzliche physische Kalibrierung behauptet</td>
+</tr>
+<tr>
+<td>Temperatur</td>
+<td>°C</td>
+<td>Bezeichnung abhängig vom Fahrzeug; C90: Öltemperatur</td>
+</tr>
+<tr>
+<td>Batteriespannung</td>
+<td>V</td>
+<td>ECU-Messwert; nicht mit einer separaten Multimeterprüfung gleichsetzen</td>
+</tr>
+<tr>
+<td>Gang</td>
+<td>Text / Nummer</td>
+<td>Nur eindeutige profilbezogene Zuordnung; C90-Gänge 1–5 noch nicht fahrend bestätigt</td>
+</tr>
+</tbody>
+</table>
+<p>Die Tabelle zeigt zusätzlich Rohwert und Zuordnungshinweis. Ungültige, nicht verfügbare oder unbekannte Messwerte werden nicht geschätzt. Statische oder unbekannte Live-Profile können deshalb trotz empfangener Rohtelegramme eine leere Messwertansicht haben. Verfügbarkeitsbalken sind keine kalibrierten Messbereiche.</p>
+<h2>Diagramme bedienen</h2>
+<p>Bis zu <strong>sechs numerische Signale</strong> über die Messwert-Schaltflächen auswählen. Standardmäßig sind Drehzahl, Drosselklappenwinkel, Ansaugdruck und Batteriespannung vorgesehen. Nicht beobachtete Signale erhalten keine erfundenen Datenpunkte. Textwerte wie Gang/Neutral werden nicht als künstliche numerische Kurve gezeichnet.</p>
+<p>Die Diagramme teilen sich eine Datensatzachse, verwenden aber eigene Y-Skalen und Einheiten. <strong>Vergrößern</strong> zeigt einen Verlauf in voller Breite; <strong>Alle Diagramme</strong> oder <strong>Verkleinern</strong> führt zurück. Angezeigt werden aktueller Wert, Minimum, Maximum und Messpunktzahl. Extremwerte beziehen sich auf tatsächlich empfangene numerische Werte seit der letzten ECU-Erkennung bzw. dem letzten Neustart der Wiedergabe. Die Kurve hält ein gleitendes Fenster von bis zu 350 Messpunkten.</p>
+<p>Die Animation glättet die Darstellung, nicht die gespeicherten Rohdaten. Die X-Achse bezeichnet <strong>Datensätze, keine Sekunden</strong>. Das Replay-Tempo ist synthetisch und rekonstruiert keine nachgewiesenen Originalzeitabstände.</p>
+<h2>Aktualität und Sitzungswechsel</h2>
+<p>Bei einer Live-Verbindung werden alte aktuelle Werte nach Verbindungsverlust bzw. fehlender Aktualität ausgeblendet. Ein Verbindungsaufbau setzt aktuelle Anzeigen zurück und identifiziert die ECU erneut. Der Verlauf einer bereits gespeicherten Aufzeichnung bleibt davon unterscheidbar. Am Replay-Ende bleiben die letzten aufgezeichneten Werte als solche stehen; sie sind keine aktuellen Fahrzeugmessungen.</p>
+<p>Vor dem Schließen benötigte Werte unter <a href="DE-Aufzeichnungen.html">Aufzeichnungen</a> sichern. Das Diagrammfenster ist begrenzt, der Export kann zusätzliche zuvor erfasste Messwerte enthalten.</p>
+<h2>Screenshot</h2>
+<p><img src="../../wiki/images/de-live.png" alt="Live-Daten im Replay"></p>
+<p><em>Messwertansicht der tatsächlich laufenden C#-Anwendung SDS Doctor 0.1.23, Deutsch: WebView2-CapturePreview aus dem Produktions-MainWindow mit WinForms und Fixed WebView2 159.0.4402.78. Quelle ist die synthetische Datei „SIMULATION - GSX-R750 K9 - APS Fehler.SDS“. Angezeigt werden simulierte Replay-Messwerte, keine aktuellen Live-Fahrzeugdaten.</em></p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Live-data.html">English</a> · <a href="DE-Diagnoseadapter.html">Zurück: Diagnoseadapter</a> · <a href="DE-Fehlerspeicher.html">Weiter: Fehlerspeicher</a></p>
+</main></html>

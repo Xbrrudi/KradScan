@@ -1,0 +1,476 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — DE-Unterstuetzte-Motorraeder</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Unterstützte Motorräder</h1>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Supported-motorcycles.html">English</a> · <a href="DE-Erste-Schritte.html">Zurück: Erste Schritte</a> · <a href="DE-Diagnoseadapter.html">Weiter: Diagnoseadapter</a></p>
+<h2>Exakte ECU-Kennung statt Modellvermutung</h2>
+<p>SDS Doctor enthält 84 ECU-Profile für Suzuki SDS / K-Line. Die Anwendung ordnet die <strong>tatsächlich empfangene Steuergerätekennung</strong> exakt zu. Die Liste ist ein Profilinventar, keine pauschale Fahrzeugfreigabe. Bei unbekannter Kennung wird kein ähnliches Profil geraten. Für 79 statische Profile ist im Katalog kein bestätigter Modellname hinterlegt; hier werden bewusst keine Modell- oder Baujahrszuordnungen erfunden.</p>
+<table>
+<thead>
+<tr>
+<th>Stufe</th>
+<th style="text-align:right">Anzahl</th>
+<th>Tatsächlicher Nachweis und Grenze</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fahrzeug-Kernprofil</td>
+<td style="text-align:right">1</td>
+<td>C90-Leerlaufaufzeichnung der Referenzversion; keine vollständige Funktions- oder Fahrtvalidierung der C#-Version</td>
+</tr>
+<tr>
+<td>Replay-Kernprofil</td>
+<td style="text-align:right">4</td>
+<td>Kernmesswerte anhand bereitgestellter SDS-Aufzeichnungen geprüft; kein eigener physischer Fahrzeugtest</td>
+</tr>
+<tr>
+<td>Statisches Profil</td>
+<td style="text-align:right">79</td>
+<td>Technische Definition vorhanden; kein bestätigter Live-Messwertbetrieb</td>
+</tr>
+</tbody>
+</table>
+<p>Die Stufen betreffen den Decoder-Nachweis, nicht alle denkbaren Diagnosefunktionen. DTC-Zugriff, Freeze-Frames, Adapterkommunikation und Schreibfunktionen benötigen jeweils eigene Bestätigung. Erfolgreiche synthetische Beispiele erhöhen den Fahrzeug-Prüfstatus nicht.</p>
+<h2>Besonderheiten der C90</h2>
+<p>Für <strong>Suzuki Intruder C90 (2007), ECU 32920-10F1</strong>, liegen ausgewählte Leerlauf-Kernwerte aus einer tatsächlichen Fahrzeugaufzeichnung vor. Die Temperatur wird als <strong>Öltemperatur</strong> angezeigt. Die Neutralstellung wurde im Leerlauf geprüft. Die Gangzuordnung 1–5 ist noch nicht bei Fahrt bestätigt. Ein SDS-Geschwindigkeitssignal wird für dieses Profil nicht zugesagt. C90-Fehlerspeicherzugriff, Löschfunktion und PAIR-Werkstattpfad sind weiterhin experimentell und nicht durch diese Leerlaufmessung physisch validiert.</p>
+<p>Besitzeraufzeichnungen vom 28.12.2026 enthalten Gang 1/2, passende Neutralzustände und zwei PAIR-ACK-Verläufe; hörbares Schalten wurde vom Besitzer gemeldet. Dies sind Aufzeichnungs-/Besitzerbelege des damaligen Stands, keine neue physische 0.1.23-Abnahme. Fahrtkalibrierung, mechanische Rückstellung und sämtliche Funktionen bleiben gesondert zu prüfen.</p>
+<h2>Vollständiger Profilbestand</h2>
+<p>Die Tabelle übernimmt nur ECU, Modellname und Prüfstatus aus dem Laufzeitkatalog. Sie enthält keine Herstellerdateien oder internen Protokollanalysen.</p>
+<table>
+<thead>
+<tr>
+<th>ECU</th>
+<th>Modell laut Katalog</th>
+<th>Prüfstatus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32910-10G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32910-31H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-01H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-01H1</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-01HR</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-03H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-05H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-05H3</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-06G4</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-06G5</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-06H1</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-06H4</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-10F0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-10F1</td>
+<td>Suzuki Intruder C90 (2007)</td>
+<td>Leerlauf-Kernwerte: Referenz; PAIR hörbar + ACK: Besitzerbericht; neue Beta-Abnahme offen</td>
+</tr>
+<tr>
+<td>32920-10G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-10G1</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-10GA</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-10GB</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-10GG</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-10GK</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-11H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-12F0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-12H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-12HA</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-13G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-13G1</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-14G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-15G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-15H0</td>
+<td>GSX-1300R K8</td>
+<td>Aufzeichnung: Kernwerte geprüft</td>
+</tr>
+<tr>
+<td>32920-15H2</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-16G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-16G1</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-16GD</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-16GE</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-16H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-17G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-18G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-18H0</td>
+<td>GSF-650S K9</td>
+<td>Aufzeichnung: Kernwerte geprüft</td>
+</tr>
+<tr>
+<td>32920-18H2</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-18H3</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-20H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-21H0</td>
+<td>GSX-R1000 K7</td>
+<td>Aufzeichnung: Kernwerte geprüft</td>
+</tr>
+<tr>
+<td>32920-21H2</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-21HR</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-22H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-22H2</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-23H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-23H2</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-26G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-26G1</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-27G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-27GA</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-27GC</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-28H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-29G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-31G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-31H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-33H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-37H0</td>
+<td>GSX-R750 K9</td>
+<td>Aufzeichnung: Kernwerte geprüft</td>
+</tr>
+<tr>
+<td>32920-37H2</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-37HR</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-39H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-40H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-40H1</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-40H2</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-41F0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-41F1</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-41FA</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-41FB</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-41FC</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-41G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-41GR</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-42F4</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-44F0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-44G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-44GA</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-44H0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-44H2</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-45G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-48G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-48G1</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>32920-48G5</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>55600-10G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+<tr>
+<td>55600-27G0</td>
+<td>Nicht bestätigt</td>
+<td>Statisch: kein Fahrzeug-/Replay-Nachweis</td>
+</tr>
+</tbody>
+</table>
+<h2>Ein anderes Fahrzeug prüfen lassen</h2>
+<p>Unter <strong>Fahrzeugprofile</strong> kann nach der exakten Kennung gesucht werden. Für eine Erweiterung sind reproduzierbare Diagnoseaufzeichnungen und sichere Angaben zum Fahrzeug hilfreicher als die Annahme gleicher Daten aufgrund eines ähnlichen Modellnamens. Vorgehen und Datenschutz stehen unter <a href="DE-Projekt-unterstuetzen.html">Projekt unterstützen</a>. Es gibt keine automatische Veröffentlichung oder Freigabe neuer Profile durch einen Upload.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Supported-motorcycles.html">English</a> · <a href="DE-Erste-Schritte.html">Zurück: Erste Schritte</a> · <a href="DE-Diagnoseadapter.html">Weiter: Diagnoseadapter</a></p>
+<h2>Public Beta: Werkstatt-Testmodus</h2>
+<p>Einstellungen → Werkstatt-Testmodus → Werkstatt-Testmodus aktivieren. Den Warnhinweis lesen und ausdrücklich die Checkbox bestätigen; erst dann ist „Testmodus aktivieren“ bedienbar. Standardmäßig deaktiviert. Die Bestätigung gilt nur für die aktuelle Verbindung und verfällt bei Programmneustart, Verbindungsabbruch und neuer Verbindung. Sie wird nicht dauerhaft gespeichert. Deaktivieren folgt bei laufendem Test weiterhin dem bestehenden Abbruch-/Rückstellpfad.</p>
+<p>„Stellgliedtests“ bleibt auch ohne Verbindung sichtbar. Die Simulation ist unabhängig vom Werkstattmodus verfügbar. Der Modus erweitert keine realen Befehlsfreigaben: Nur das vorhandene C90-PAIR-Profil zur exakten ECU 32920-10F1 kommt weiterhin infrage, zusätzlich zu frischen Live-Freigabedaten, stehendem Fahrzeug, Motor aus, Leerlauf, Zeitlimit und automatischer Überwachung. Alle 398 Zuordnungen bleiben erhalten; weitere Aktionen sind Simulation.</p>
+<p>Der Eigentümer berichtet einen praktischen PAIR-Test an seiner Suzuki Intruder C90, Baujahr 2007: Ventilbetätigung hörbar, Antworttelegramme aufgezeichnet. Dies ist ein Besitzerbericht, keine unabhängige erneute Fahrzeugvalidierung dieser Beta. Ein positiver ACK belegt keine unabhängig mechanisch geprüfte Rückstellung. Unbestätigte Rückstellung bleibt dauerhaft protokolliert und sperrt weitere reale Tests auch nach Neustart und Wiederverbindung. Sperrdateien nicht zur Umgehung entfernen.</p>
+</main></html>

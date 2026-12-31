@@ -1,0 +1,48 @@
+# SDS Doctor 0.1.23 - Benutzerhandbuch / User manual
+
+Die vollständigen deutschen und englischen Hilfeseiten stehen offline unter wiki/ und als vollständige PDF-Handbücher unter help/. / Complete German and English help is supplied offline in wiki/ and as complete PDF manuals in help/.
+
+## Deutsch
+
+- [Aufzeichnungen](../wiki/DE-Aufzeichnungen.md)
+- [Automatische Aufzeichnungsregeln](../wiki/DE-Aufzeichnungsregeln.md)
+- [Zwei Aufzeichnungen vergleichen](../wiki/DE-Aufzeichnungsvergleich.md)
+- [Diagnoseberichte, PDF und Druck](../wiki/DE-Berichte.md)
+- [Copyright und Lizenzhinweise](../wiki/DE-Copyright-und-Lizenzhinweise.md)
+- [Diagnoseadapter](../wiki/DE-Diagnoseadapter.md)
+- [Erste Schritte](../wiki/DE-Erste-Schritte.md)
+- [Meine Fahrzeuge und lokale Historie](../wiki/DE-Fahrzeugverwaltung.md)
+- [FAQ](../wiki/DE-FAQ.md)
+- [Fehlerbehebung](../wiki/DE-Fehlerbehebung.md)
+- [Fehlerspeicher](../wiki/DE-Fehlerspeicher.md)
+- [Freeze-Frames](../wiki/DE-Freeze-Frames.md)
+- [Installation, Updates und Deinstallation](../wiki/DE-Installation.md)
+- [Live-Daten](../wiki/DE-Live-Daten.md)
+- [Migration zu SDS Doctor 0.1.23](../wiki/DE-Migration.md)
+- [Projekt unterstützen](../wiki/DE-Projekt-unterstuetzen.md)
+- [SDS Doctor](../wiki/DE-Startseite.md)
+- [Stellgliedtests](../wiki/DE-Stellgliedtests.md)
+- [Unterstützte Motorräder](../wiki/DE-Unterstuetzte-Motorraeder.md)
+- [Versionshistorie](../wiki/DE-Versionshistorie.md)
+## English
+
+- [Actuator tests](../wiki/EN-Actuator-tests.md)
+- [Contributing](../wiki/EN-Contributing.md)
+- [Copyright and licensing](../wiki/EN-Copyright-and-licensing.md)
+- [Diagnostic adapters](../wiki/EN-Diagnostic-adapters.md)
+- [FAQ](../wiki/EN-FAQ.md)
+- [Fault memory](../wiki/EN-Fault-memory.md)
+- [Freeze frames](../wiki/EN-Freeze-frames.md)
+- [Getting started](../wiki/EN-Getting-started.md)
+- [SDS Doctor](../wiki/EN-Home.md)
+- [Installation, updates and removal](../wiki/EN-Installation.md)
+- [Live data](../wiki/EN-Live-data.md)
+- [Migration to SDS Doctor 0.1.23](../wiki/EN-Migration.md)
+- [Compare two recordings](../wiki/EN-Recording-comparison.md)
+- [Automatic recording rules](../wiki/EN-Recording-rules.md)
+- [Recordings](../wiki/EN-Recordings.md)
+- [Diagnostic reports, PDF and printing](../wiki/EN-Reports.md)
+- [Supported motorcycles](../wiki/EN-Supported-motorcycles.md)
+- [Troubleshooting](../wiki/EN-Troubleshooting.md)
+- [My vehicles and local history](../wiki/EN-Vehicle-management.md)
+- [Version history](../wiki/EN-Version-history.md)

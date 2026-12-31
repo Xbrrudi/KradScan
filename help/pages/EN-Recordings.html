@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-Recordings</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Recordings</h1>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Aufzeichnungen.html">Deutsch</a> · <a href="EN-Actuator-tests.html">Previous: Actuator tests</a> · <a href="EN-Troubleshooting.html">Next: Troubleshooting</a></p>
+<h2>Creating a live recording</h2>
+<p>Under <strong>Recordings → Live recording to disk</strong>, choose <strong>Start recording</strong> before testing an adapter or connecting. The header indicates an active recording. After diagnostics, select <strong>Stop recording</strong> and inspect the displayed location.</p>
+<p>Each start creates a new <code>SDS-…</code> folder. In the portable edition it resides in <code>KradScan-Logs</code> beside the program folder; in the installed edition it resides under <code>%LOCALAPPDATA%\KradScan\Recordings</code>. <strong>Recordings</strong> shows the actual capture location. Recording continues across page changes, disconnects and reconnects until stopped explicitly or during normal application shutdown. One recording may contain several diagnostic segments. An unsuccessful connection attempt is useful evidence too.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ereignisse.csv</code></td>
+<td>Start/stop, status, connection attempts and errors</td>
+</tr>
+<tr>
+<td><code>Adapterprotokoll.txt</code></td>
+<td>Raw adapter dialogue, including initialization</td>
+</tr>
+<tr>
+<td><code>Telegramme.csv</code></td>
+<td>Captured frames with direction and the ECU context known at the time</td>
+</tr>
+<tr>
+<td><code>Messwerte.csv</code></td>
+<td>Decoded readings with units, raw values and mapping evidence</td>
+</tr>
+<tr>
+<td><code>Fehler.csv</code></td>
+<td>DTC responses actually received</td>
+</tr>
+<tr>
+<td><code>Freeze-Frames.jsonl</code></td>
+<td>Received snapshots, including raw data</td>
+</tr>
+</tbody>
+</table>
+<p>Files are written and synchronized incrementally. A sudden power loss can still lose data not yet durably stored. A storage error stops recording and is displayed; incremental recording is then incomplete. Check for an error message after starting.</p>
+<h2>Automatic safeguards</h2>
+<p>On <strong>normal shutdown</strong>, the current live session containing received frames is additionally saved automatically as a fully replayable <code>SDS-Auto-…</code> capture directory inside the recording folder. It contains raw frames, measurements, fault history, freeze frames and the available adapter dialogue. These folders survive updates and can be reopened through <strong>My recordings</strong>. Playback reconstructs saved history; it does not restore old values as new ECU responses or as a current vehicle connection.</p>
+<p>This final archive does not replace starting incremental recording before connecting. It requires a writable recording location and normal application shutdown; it is not promised after a crash or power loss. Offline playback is not saved as a new live capture. C90 workshop mode still creates its journal automatically; before an eligible C90 clear request, the diagnostic archive and required live recording are created or checked.</p>
+<h2>Exporting diagnostics</h2>
+<p><strong>Export</strong> creates a ZIP of session data containing frames, measurements, fault history, a freeze-frame overview and freeze-frame readings. Live sessions also include the adapter log. Export deletes neither ECU data nor local files. It can be useful after a failed connection if an adapter dialogue was captured.</p>
+<p>An export captures the state at export time. Incremental recording is preferable for a full live capture; start it before connecting if possible. Stop and export before deliberately changing sessions if you need to preserve the diagnosis.</p>
+<h2>Playing existing recordings</h2>
+<p><strong>My recordings</strong> lists saved capture folders, including <code>SDS-Auto-…</code>, even after restarting.</p>
+<p>Existing captures in the previous recording locations configured for the current user are discovered read-only in <strong>My recordings</strong>. Their original folders and files are neither changed nor moved. New installed-edition captures continue to be created under <code>%LOCALAPPDATA%\KradScan\Recordings</code>. Include the actual displayed capture location and any legacy folder when making a backup.</p>
+<p>An active recording cannot simultaneously be opened as a saved capture. <strong>Select file</strong> also accepts:</p>
+<ul>
+<li>Original <code>.SDS</code> files: complete 65-byte records, up to 5 MiB.</li>
+<li>A standalone <code>Telegramme.csv</code> from a SDS Doctor capture or export.</li>
+<li>A SDS Doctor diagnostic ZIP or ZIP with exactly one <code>Telegramme.csv</code>, up to 32 MiB and 60000 frames.</li>
+</ul>
+<p>ZIPs are not extracted as arbitrary files to disk. An adapter log without frames is not a playback format. Playback <strong>decodes the saved raw frames again</strong> rather than trusting exported measurement columns, and sends no vehicle commands.</p>
+<p>New frame files retain the ECU context known at the time. Older captures without an identity response or ECU column may need the matching <code>Ereignisse.csv</code>. Keep the original folder together or provide it as the original complete ZIP; the ECU is never guessed. A recorded session boundary clears previous ECU context.</p>
+<p>Controls include Play/Pause, Single step, Restart and Process all. Speed and animation follow record numbers rather than verified original time intervals. The final playback values are recorded data, not current vehicle readings. The in-memory live session is limited to 30000 frames and the adapter log to 4 MiB; a full disk recording is distinct from these buffers.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Aufzeichnungen.html">Deutsch</a> · <a href="EN-Actuator-tests.html">Previous: Actuator tests</a> · <a href="EN-Troubleshooting.html">Next: Troubleshooting</a></p>
+<h2>Development status 0.1.23 (not yet accepted)</h2>
+<p>The local vehicle database and recording rules are being integrated. Multiple vehicles may share the same ECU identifier. Select the correct vehicle before diagnosis. Thresholds apply only to measurements actually supplied; missing values cannot trigger a threshold. Rules create recordings only, never actuator commands. Pre-trigger buffering is bounded by time and memory; storage or queue failures are shown. Existing manual recording remains separately available. Full acceptance testing is pending.</p>
+<p>Full session buffers are archived in the background without reopening the adapter. Write failures are shown, and the failed buffer also remains in memory. On exit, retry saving or choose a different backup folder. <strong>Exit without saving</strong> explicitly discards unsaved data. This does not guarantee survival of power loss: save before forcibly terminating the process.</p>
+<p>Existing CSV columns and raw telegrams remain compatible. Additional <code>DisplayName</code>/<code>DisplayUnit</code> and description fields contain translated presentation text. Reimporting the same file into the same vehicle history does not create another entry. Missing recording timestamps remain unknown; import dates are not presented as fault occurrence times. Optional metadata preserves recorded actuator events for playback and comparison.</p>
+<p>Previous recording locations are stored per user in <code>legacy-recording-roots.json</code>; development directories are not hard-coded in the application. The existing neighbouring recording directory remains readable automatically. Unmounted local drives remain configured. Updates preserve this list; uninstall does not delete external recordings.</p>
+<p>After successful archiving and inclusion in vehicle history, the previous session no longer needs to remain in memory permanently. Saved files and full playback remain available. On a write failure, the complete unsaved buffer remains retained until successful recovery; do not bypass the error display or recovery.</p>
+</main></html>

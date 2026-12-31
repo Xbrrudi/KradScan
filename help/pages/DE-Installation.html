@@ -1,0 +1,89 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — DE-Installation</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Installation, Updates und Deinstallation</h1>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Installation.html">English</a> · <a href="DE-Erste-Schritte.html">Erste Schritte</a></p>
+<p>SDS Doctor 0.1.23 ist ein interner Abnahmekandidat. <strong>Noch kein öffentlich freigegebener Download.</strong> Nach Freigabe ausschließlich <a href="https://github.com/Xbrrudi/SDS-Doctor/releases">offizielle Releases von SDS Doctor</a> verwenden und SHA256SUMS.txt prüfen. Die kostenlose kompilierte Anwendung ist Closed Source; Benutzer benötigen keinen Zugriff auf die private Entwicklung.</p>
+<h2>Voraussetzungen</h2>
+<p>Windows 10 22H2 x64 oder Windows 11 x64 mit Unterstützung für .NET 10/WebView2; Windows ARM64 und andere Betriebssysteme sind nicht abgenommen. Für Entpacken/Installation einschließlich temporärer Startprüfung mehrere GiB freien Speicher vorsehen (empfohlen mindestens 8 GiB, zusätzlich Platz für Aufzeichnungen). Programmdateien benötigen ungefähr 1,1 GB. Ein passender Diagnoseadapter mit Windows-Treiber und fahrzeugspezifischem Kabel wird nur für Live-Diagnose benötigt.</p>
+<p><strong>Kein Python, Node.js, Entwicklungswerkzeug, separates .NET oder Internet für Installation, Wiedergabe, Fahrzeugverwaltung und PDF nötig.</strong> Beide Pakete enthalten self-contained .NET 10.0.16 und Fixed WebView2 159.0.4402.78. Setup enthält zusätzlich den vollständigen signierten Microsoft-Evergreen-Offlineinstaller. Kein WebView2-Onlinebootstrapper.</p>
+<p>Saubere Windows-10-/11-Systeme ohne Netz und ohne Laufzeiten sind bislang <strong>nicht praktisch abgenommen</strong>, weil keine Test-VMs verfügbar sind. Der Entwicklerhost und Actions ersetzen diese Prüfung nicht; öffentliche Veröffentlichung bleibt gesperrt.</p>
+<h2>Setup vollständig offline</h2>
+<ol>
+<li>Setup-EXE und SHA256SUMS zu Hause herunterladen, Prüfsumme kontrollieren und auf das Zielgerät kopieren.</li>
+<li>Diagnose/Recording beenden und persönliche Daten sichern. SDS Doctor schließen.</li>
+<li>SDS-Doctor-0.1.23-Setup-win-x64.exe starten, Deutsch oder English wählen. Neuinstallation: standardmäßig C:\Program Files\SDS Doctor mit Administratorrechten; alternativ ausdrücklich nur für den aktuellen Benutzer. Vorhandene Installationen behalten automatisch ihren bisherigen Installationsbereich und ihr Verzeichnis.</li>
+<li>Eine ausreichend neue installierte Evergreen-Runtime wird erkannt und nicht zurückgestuft. Sonst wird das vollständige mitgelieferte Microsoft-Paket ausgeführt. Eventuelle Windows-Berechtigungs-/Neustarthinweise beachten. Die enthaltene Fixed-Runtime steht als lokaler Rückfall bereit.</li>
+<li>Setup entpackt den Kandidaten zunächst temporär und prüft tatsächlichen Renderer, JavaScript und lokale Datenbank, bevor eine vorhandene Installation verändert wird. Nach Installation erfolgt eine weitere Startprüfung im Zielordner. Ein fehlgeschlagener Test darf nicht als Erfolg bestätigt werden. Protokoll aufbewahren und bei Fehlern nicht mit Live-Diagnose fortfahren.</li>
+<li>Nach erfolgreichem Abschluss starten und ein mit SIMULATION gekennzeichnetes Beispiel abspielen. Sprache, Datenpfade und Fahrzeugauswahl kontrollieren.</li>
+</ol>
+<p>Setup selbst lädt keine Komponenten nach. Der optionale FTDI-Informationslink öffnet nur auf ausdrücklichen Wunsch die Herstellerseite; für eine Garage ohne Netz Treiber vorher beschaffen. FTDI und CH340/CH341 sind nicht gebündelt, da Weitergaberechte nicht abschließend geprüft sind. Offizielle passende Treiber bzw. Windows Update verwenden; keine neueren geeigneten Treiber ersetzen. <a href="DE-Diagnoseadapter.html">Diagnoseadapter</a>.</p>
+<h2>Portable ZIP</h2>
+<p>SDS-Doctor-0.1.23-Portable-win-x64.zip vollständig in einen eigenen Ordner entpacken; alle Unterordner erhalten, nicht aus der ZIP starten. SDSDoctor.exe öffnen. Fixed WebView2 ist bereits enthalten; keine installierte Evergreen-Runtime erforderlich. Der Programmstart setzt die erforderlichen Windows-AppContainer-Leseberechtigungen für seine mitgelieferte Runtime selbst. Bei Startproblemen die konkrete Fehlermeldung und den entpackten Ordner prüfen. Sicherheitsmechanismen nicht deaktivieren. Portable-Updates immer als vollständiges neues Paket in einen neuen Ordner entpacken.</p>
+<h2>Persönliche Daten und Sicherung</h2>
+<table>
+<thead>
+<tr>
+<th>Daten</th>
+<th>Speicherort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprache, Adapter und Anzeige</td>
+<td>%LOCALAPPDATA%\KradScan\connection.json, preferences.json</td>
+</tr>
+<tr>
+<td>Updateoptionen</td>
+<td>%LOCALAPPDATA%\KradScan\update-settings.json</td>
+</tr>
+<tr>
+<td>Fahrzeuge, Historie, Regeln und Berichte</td>
+<td>%LOCALAPPDATA%\KradScan\Fleet</td>
+</tr>
+<tr>
+<td>Browserprofil</td>
+<td>%LOCALAPPDATA%\KradScan\WebView2</td>
+</tr>
+<tr>
+<td>Installierte Aufnahmen</td>
+<td>%LOCALAPPDATA%\KradScan\Recordings</td>
+</tr>
+<tr>
+<td>Portable-Aufnahmen</td>
+<td>KradScan-Logs neben dem Programmordner</td>
+</tr>
+<tr>
+<td>Zusätzliche Rückstellsperre</td>
+<td>%LOCALAPPDATA%\KradScan\Werkstatt-Rueckstellung-offen.json</td>
+</tr>
+</tbody>
+</table>
+<p>Die Oberfläche zeigt den tatsächlichen Aufnahmeort. Vorhandene ältere Aufnahmen werden zusätzlich lesend gefunden. Fahrzeugbackup unter Meine Fahrzeuge sichert Fleet und seine Anlagen. Programmeinstellungen und externe Aufnahmeordner separat kopieren. Eine ECU-Kennung allein identifiziert kein Motorrad.</p>
+<h2>Automatische Updateprüfung</h2>
+<p><img src="../../wiki/images/de-updates.png" alt="Updateeinstellungen der laufenden Anwendung"></p>
+<p>Tatsächliche Aufnahme von 0.1.23 mit synthetischem Replay und HTTP-Testantwort, kein Fahrzeug- oder öffentlicher Updateinstallationstest.</p>
+<p>Asynchron beim Start, maximal einmal in 24 Stunden; unter Einstellungen abschaltbar und manuell auslösbar. Stable/Beta, SemVer, Release Notes, Setup/Portable-Auswahl, Version überspringen und morgen erinnern sind verfügbar. Nur öffentliche freigegebene Releases von Xbrrudi/SDS-Doctor werden angeboten; Entwürfe bleiben unsichtbar. Netzwerkfehler beeinträchtigen Diagnose und Start nicht. Original-Releasenotizen behalten ihre veröffentlichte Sprache.</p>
+<p>Programminterne Downloads werden gegen SHA256SUMS geprüft und vor Verwendung erneut gehasht. Keine automatische Installation: zusätzliche Zustimmung erforderlich. Jede geladene Diagnose-/Replay-Sitzung, Aufnahme, Wiederverbindung, Transport-/Werkstatt-/Simulationsaktivität sowie Datenwartung sperrt Verwendung. Erst Daten sichern, trennen, Vorgänge beenden und Sitzung schließen. Setup startet interaktiv; Portable öffnet nur den Explorer zum manuellen Entpacken. Keine Fahrzeugdatenübertragung und keine Telemetrie.</p>
+<h2>Update und Deinstallation</h2>
+<p>Updates erhalten Fahrzeugdaten, Historie, Berichte, Trigger, Einstellungen, Adapterdaten, Aufnahmen und Sperrmarker. Beim Wechsel Portable/Setup werden externe Aufzeichnungen nicht automatisch verschoben. Nicht mehrere Versionen denselben COM-Port benutzen lassen.</p>
+<p>Deinstallation über Windows → Einstellungen → Apps → SDS Doctor. Der Dialog fragt, ob persönliche Daten behalten oder gelöscht werden sollen; <strong>Nein behält die Daten</strong>, Abbrechen bricht ab. Löschung betrifft nur bekannte eigene Daten des aktuellen Windows-Benutzers. Externe Aufnahmeordner und gemeinsame Laufzeiten/Treiber bleiben erhalten. <strong>Offene Rückstellsperren bleiben auch bei gewählter Datenlöschung bestehen.</strong> Neuinstallation oder Entfernen eines Markers ist keine Bestätigung einer mechanischen Rückstellung. Silent-Uninstall behält Daten standardmäßig; explizite administrative Automation ist gesondert dokumentiert.</p>
+<p>Portable besitzt keinen Uninstaller. Nach normalem Beenden ausschließlich den Programmordner entfernen, benachbarte Aufnahmen und benutzerbezogene Daten zuvor sichern. <a href="DE-Fehlerbehebung.html">Fehlerbehebung</a>.</p>
+<p>Bei Updates bleibt der vorherige Programmordner als benachbarte before-update-Rettungskopie erhalten. Er benötigt zusätzlichen Speicher und enthält keine automatische Bestätigung eines Fahrzeugzustands. Erst nach geprüfter neuer Installation und Sicherung benötigter eigener Dateien kann diese alte Programmkopie manuell entfernt werden. Bei fehlgeschlagener Zielstartprüfung werden Vorversion und ihre Registrierung ausdrücklich zurückgesichert; Setup-Protokoll und getrennte fehlgeschlagene Kopie aufbewahren.</p>
+<p>Laufzeitauswahl: Die Anwendung verwendet bevorzugt die vollständig mitgelieferte Fixed-WebView2-Laufzeit. Evergreen bleibt als installierte Alternative verfügbar und wird durch SDS Doctor nicht zurückgestuft. Die mitgelieferte Fixed-Version benötigt Sicherheitsupdates durch neue vollständige SDS-Doctor-Pakete.</p>
+<h2>Update von 0.1.22 auf 0.1.23</h2>
+<p>Die Oberflächenpräferenz wird als zusätzliches Feld in den bisherigen lokalen Einstellungen gespeichert. Alte Dateien ohne Darstellungsgröße starten im kompakten Modus. Einstellungen, Fahrzeuge, Trigger und Aufzeichnungen werden beim Update nicht gelöscht. Der vollständig offline bereitgestellte Installationsmechanismus und die erforderlichen Adaptertreiber bleiben unverändert.</p>
+<h2>Public Beta: Offline-Setup und Fortschritt</h2>
+<p>Setup und Portable enthalten self-contained .NET und Fixed WebView2; das Setup enthält zusätzlich den vollständigen Evergreen-Standalone-Installer x64. Keine Online-Bootstrapper. Eine geeignete vorhandene Evergreen-Version wird nicht neu installiert oder zurückgestuft. Falls Evergreen nicht verfügbar ist, wird der mitgelieferte Fixed-Renderer tatsächlich gestartet und zusammen mit der lokalen Datenbank geprüft. Eine fehlgeschlagene Startprüfung bestätigt keinen Erfolg.</p>
+<p>Das Setup zeigt abgeschlossene Phasen und den aktuellen Schritt. Ein messbares Entpacken/Kopieren verwendet tatsächliche Datei-/Bytefortschritte; Startprüfungen und Abhängigkeitsinstallation verwenden einen animierten Warteindikator ohne Zeitprognose. Das Installationsprotokoll lässt sich im Setup öffnen und wird benutzerbezogen unter SDS Doctor/Installation aufbewahrt. Fehlercode, Komponente und ggf. Neustartbedarf beachten. Auf der Abschlussseite sind Start und Desktopverknüpfung wählbar.</p>
+<p>Beim ersten normalen Programmstart – auch Portable – ist der Nutzungshinweis ausdrücklich zu bestätigen. Die Bestätigung wird mit Hinweisversion lokal gespeichert. Eine wesentlich geänderte Hinweisversion erfordert erneute Bestätigung. Sie erteilt keine Werkstattfreigabe. Unter Einstellungen ist der Hinweis jederzeit lesbar.</p>
+<p>Updates erhalten Einstellungen, Adapterkonfigurationen, Fahrzeuge, Aufzeichnungen, Fehlerhistorien und Rückstellsperren außerhalb des Programmordners. Bei fehlgeschlagenem Update wird die vorherige Programmfassung soweit möglich wiederhergestellt; Sicherungsordner und Protokoll bis zur Klärung aufbewahren. Deinstallation bietet Behalten/Löschen persönlicher Daten; offene Rückstellsperren bleiben erhalten. Externe Aufnahmeordner, gemeinsame Laufzeiten und Treiber werden nicht entfernt.</p>
+<p>Saubere Offline-Neuinstallation auf Windows 10/11 und Portable auf einem sauberen Windows sind mangels Testsystem offen. Ein COM-Adapter benötigt zusätzlich einen passenden vorhandenen Windows-Treiber. FTDI wird bis zur paketbezogenen Rechte-/Signaturprüfung nicht gebündelt und nicht automatisch installiert; vorhandene Treiber bleiben unberührt.</p>
+<p>Der erste Public-Beta-Entwurf verwendet den Tag <code>v0.1.23</code> und das GitHub-Prerelease-Merkmal. Der stabile Updatekanal bietet ihn nicht an; für Beta-Angebote unter Einstellungen „Beta- und andere Vorabversionen berücksichtigen“ aktivieren. Entwürfe werden nie angeboten.</p>
+<p>Bereits im ersten Nutzungshinweis kann Deutsch oder Englisch gewählt werden. Ein Sprachwechsel setzt dessen Checkbox zurück. Die bestätigte Sprache wird für die anschließende Anwendung gespeichert; Diagnose-/Adaptereinstellungen bleiben erhalten.</p>
+<h3>Programmsymbol</h3>
+<p>Das neue freigegebene Motiv erscheint als Programm-, Fenster-, Taskleisten- und Verknüpfungssymbol. Bestehende Verknüpfungen auf dieselbe EXE übernehmen das Symbol beim Austausch der Programmdateien. Bei veraltetem Windows-Symbolcache die Verknüpfung neu erstellen bzw. eine alte Taskleistenanheftung lösen und neu anheften. Die aktuellen Screenshots stammen aus der tatsächlich laufenden Anwendung SDS Doctor mit synthetischen SIMULATION-Daten.</p>
+<p>Aktuelle Ansicht der tatsächlich laufenden Anwendung mit freigegebenem Icon. Datenquelle: synthetische SIMULATION, kein Fahrzeugtest.</p>
+<p><img src="../../wiki/images/de-icon-start.png" alt="SDS Doctor 0.1.23 – DE – SIMULATION"></p>
+<p>Die äußeren weißen Icon-Ecken sind transparent, einschließlich geglätteter Kontur ohne weißen Rand. Das Motiv bleibt erhalten. PNG und alle sieben 32-Bit-ICO-Größen enthalten echten Alpha. Versionsnummer weiterhin 0.1.23.</p>
+<h2>Umbenennung und vorhandene Installationen</h2>
+<p><a href="DE-Migration.html">Migration bisheriger KradScan-Installationen</a>. Die stabile Installationsidentität bleibt erhalten; ein erzwungener Bereichswechsel wird abgelehnt. Anwenderdaten werden nicht verschoben. Vor dem Wechsel werden vorhandene Daten kopiert und anhand von SHA256 verifiziert; bei Fehlern bleiben Originaldaten und die bisherige Installation erhalten. Der normale Programmstart prüft die Sicherung ebenfalls. Bei einer systemweiten Neuinstallation verarbeitet der Installer keine Daten des erhöht gestarteten Kontos; persönliche Daten gehören dem jeweiligen später startenden Benutzer.</p>
+<p>Die benutzerbezogene Deinstallation kann persönliche Daten nach ausdrücklicher Auswahl entfernen; ausstehende Rückstellsperren und Migrationssicherungen bleiben erhalten. Die systemweite Deinstallation entfernt keine persönlichen Benutzerprofile.</p>
+</main></html>

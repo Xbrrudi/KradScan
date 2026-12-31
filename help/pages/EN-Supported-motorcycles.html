@@ -1,0 +1,476 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-Supported-motorcycles</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Supported motorcycles</h1>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Unterstuetzte-Motorraeder.html">Deutsch</a> · <a href="EN-Getting-started.html">Previous: Getting started</a> · <a href="EN-Diagnostic-adapters.html">Next: Diagnostic adapters</a></p>
+<h2>Exact ECU identity rather than a model guess</h2>
+<p>SDS Doctor contains 84 ECU profiles for Suzuki SDS / K-Line. The application matches the <strong>ECU identity actually received</strong> exactly. This is a profile inventory, not blanket vehicle approval. An unknown identity does not select a similar profile. The catalog does not provide confirmed model names for 79 static profiles; this list deliberately avoids inventing model or model-year associations.</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th style="text-align:right">Count</th>
+<th>Evidence and limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vehicle core profile</td>
+<td style="text-align:right">1</td>
+<td>C90 idle recording in the reference version; no complete functional or road validation of the C# version</td>
+</tr>
+<tr>
+<td>Recording core profile</td>
+<td style="text-align:right">4</td>
+<td>Core measurements checked against supplied SDS recordings; no independent physical vehicle test</td>
+</tr>
+<tr>
+<td>Static profile</td>
+<td style="text-align:right">79</td>
+<td>Technical definitions exist; decoded live operation has not been confirmed</td>
+</tr>
+</tbody>
+</table>
+<p>These levels describe decoder evidence, rather than every diagnostic function. Fault access, freeze frames, adapter communication and write functions require their own confirmation. Successful synthetic examples do not raise a vehicle's validation status.</p>
+<h2>C90 specifics</h2>
+<p>For the <strong>Suzuki Intruder C90 (2007), ECU 32920-10F1</strong>, selected core readings are available from an actual idle capture. Temperature is displayed as <strong>oil temperature</strong>. Neutral was checked at idle. Gear mapping for gears 1–5 has not been verified while riding. This profile does not promise an SDS vehicle-speed signal. C90 fault-memory access, clearing and the PAIR workshop path remain experimental; the idle capture does not physically validate them.</p>
+<p>Owner recordings from 28 December 2026 include gears 1/2, matching neutral states and two PAIR acknowledgment sequences; the owner reported audible switching. This is recording/owner evidence for the earlier build, not new physical acceptance of 0.1.23. Road calibration, mechanical reset and every individual function still require separate testing.</p>
+<h2>Complete profile inventory</h2>
+<p>This table reproduces only ECU identities, model labels and validation levels from the runtime catalog. It contains no manufacturer files or internal protocol analyses.</p>
+<table>
+<thead>
+<tr>
+<th>ECU</th>
+<th>Model in catalog</th>
+<th>Validation status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32910-10G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32910-31H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-01H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-01H1</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-01HR</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-03H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-05H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-05H3</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-06G4</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-06G5</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-06H1</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-06H4</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-10F0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-10F1</td>
+<td>Suzuki Intruder C90 (2007)</td>
+<td>Vehicle: idle core readings only, reference version; PAIR audible + ACK: owner report; new Beta acceptance open</td>
+</tr>
+<tr>
+<td>32920-10G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-10G1</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-10GA</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-10GB</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-10GG</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-10GK</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-11H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-12F0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-12H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-12HA</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-13G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-13G1</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-14G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-15G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-15H0</td>
+<td>GSX-1300R K8</td>
+<td>Recording: core readings checked</td>
+</tr>
+<tr>
+<td>32920-15H2</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-16G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-16G1</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-16GD</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-16GE</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-16H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-17G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-18G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-18H0</td>
+<td>GSF-650S K9</td>
+<td>Recording: core readings checked</td>
+</tr>
+<tr>
+<td>32920-18H2</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-18H3</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-20H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-21H0</td>
+<td>GSX-R1000 K7</td>
+<td>Recording: core readings checked</td>
+</tr>
+<tr>
+<td>32920-21H2</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-21HR</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-22H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-22H2</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-23H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-23H2</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-26G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-26G1</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-27G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-27GA</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-27GC</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-28H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-29G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-31G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-31H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-33H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-37H0</td>
+<td>GSX-R750 K9</td>
+<td>Recording: core readings checked</td>
+</tr>
+<tr>
+<td>32920-37H2</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-37HR</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-39H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-40H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-40H1</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-40H2</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-41F0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-41F1</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-41FA</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-41FB</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-41FC</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-41G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-41GR</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-42F4</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-44F0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-44G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-44GA</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-44H0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-44H2</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-45G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-48G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-48G1</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>32920-48G5</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>55600-10G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+<tr>
+<td>55600-27G0</td>
+<td>Not confirmed</td>
+<td>Static: no vehicle/recording validation</td>
+</tr>
+</tbody>
+</table>
+<h2>Helping validate another motorcycle</h2>
+<p>Search the exact identity under <strong>Vehicle profiles</strong>. Reproducible diagnostic captures and accurate vehicle details are more useful than assuming equal data from a similar model name. See <a href="EN-Contributing.html">Contributing</a> for the procedure and privacy guidance. Submitting a recording does not automatically publish or approve a new profile.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Unterstuetzte-Motorraeder.html">Deutsch</a> · <a href="EN-Getting-started.html">Previous: Getting started</a> · <a href="EN-Diagnostic-adapters.html">Next: Diagnostic adapters</a></p>
+<h2>Public Beta: workshop test mode</h2>
+<p>Settings → Workshop test mode → Enable workshop test mode. Read the warning and explicitly select its checkbox; only then can Enable test mode be selected. Disabled by default. Acknowledgement applies to the current connection only and expires after restart, connection loss or a new connection. It is never persisted. Disabling an active test still follows the existing cancellation/reset path.</p>
+<p>Actuator tests remains visible offline. Simulation is independent of workshop mode. This mode grants no additional physical commands: only the existing C90 PAIR profile for exact ECU 32920-10F1 remains eligible, together with fresh live safety data, a stationary motorcycle, engine off, neutral, the time limit and automatic monitoring. All 398 mappings remain; other actions are simulation.</p>
+<p>The owner reports a physical PAIR test on his 2007 Suzuki Intruder C90: audible valve operation and captured response telegrams. This is owner-reported evidence, not independent repeat vehicle validation of this Beta. A positive ACK is not independently verified mechanical reset. Unconfirmed reset is logged persistently and blocks further physical tests after restart and reconnection. Do not remove lock files to bypass this protection.</p>
+</main></html>

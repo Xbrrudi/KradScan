@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-FAQ</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>FAQ</h1>
+<p><a href="Home.html">Wiki</a> · <a href="DE-FAQ.html">Deutsch</a> · <a href="EN-Contributing.html">Previous: Contributing</a> · <a href="EN-Version-history.html">Next: Version history</a></p>
+<h3>Do I need Python or .NET on the diagnostic laptop?</h3>
+<p>Both Windows x64 editions include their .NET runtime and require no Python. The portable edition includes Fixed WebView2 for offline startup. Setup detects WebView2 Evergreen and, if necessary, installs the included Microsoft offline runtime. Preserve all package folders as described in Installation. The private development tree and older Python packages are different deliverables.</p>
+<h3>Can I try SDS Doctor without a motorcycle?</h3>
+<p>Yes. Open a sample explicitly labelled as a simulation or a recording you are permitted to use. Playback sends no vehicle commands. Synthetic readings do not establish vehicle validation.</p>
+<h3>Does “84 profiles” mean 84 completely tested motorcycles?</h3>
+<p>No. There are 84 exact ECU identities: one C90 idle core profile from the reference, four core profiles checked against recordings, and 79 static profiles. See <a href="EN-Supported-motorcycles.html">Supported motorcycles</a> for the full list.</p>
+<h3>Why are readings missing even though frames arrive?</h3>
+<p>Unknown or static live profiles do not receive guessed core readings. Invalid fields and unavailable sensors remain empty too. Check the actual ECU identity and validation status.</p>
+<h3>Does a successful adapter test establish an ECU connection?</h3>
+<p>No. KKL tests opening the port; ELM checks adapter identity and a voltage response. Only valid ECU identification confirms an SDS connection. Start vehicle communication separately.</p>
+<h3>Will it reconnect after an ignition cycle?</h3>
+<p>With automation enabled, loss triggers retries only on the last successfully used adapter, with a wait after failures. <strong>Disconnect</strong> cancels the cycle. Physical ignition-cycle validation of the C# version remains outstanding. Actuator tests never restart on reconnection.</p>
+<h3>Does “No DTC response” mean there are no faults?</h3>
+<p>No. The state is unknown. Only a valid empty ECU response establishes that no faults were reported. Historical reports remain separately available.</p>
+<h3>Can I clear all faults or control every actuator?</h3>
+<p>No. There is no general write access. Clearing and one PAIR workshop path are tightly restricted to C90 32920-10F1 and remain experimental. All other actuator definitions are for offline simulation. Displayed conditions are not a mechanical safety certification.</p>
+<h3>Does a positive ACK prove movement or reset?</h3>
+<p>No. It confirms a protocol exchange. Physical action and reset need separate vehicle verification. An unresolved marker remains a lock after restarting and is additionally mirrored per user; updating or choosing a new capture folder does not unlock it. Do not delete it to bypass the lock.</p>
+<h3>Why does the chart not show seconds?</h3>
+<p>Existing playback files do not establish verified original time intervals. The shared axis uses record numbers. Animation does not modify stored raw data.</p>
+<h3>Can I keep using existing recordings?</h3>
+<p>SDS files, SDS Doctor ZIPs and <code>Telegramme.csv</code> are supported. Older captures without ECU context may need their matching <code>Ereignisse.csv</code>. Observe size limits and include exactly one frame file per ZIP. Adapter logs without frames cannot be played.</p>
+<h3>Does closing automatically preserve the session?</h3>
+<p>Yes: on normal shutdown, the current live session containing frames is saved as a replayable <code>SDS-Auto-…</code> folder at the capture location. Fault history therefore survives updates and can be re-examined under <strong>My recordings</strong>. Old values are not restored as current ECU responses. Started manual recording additionally writes incrementally and remains useful for complete captures beginning before connection. The final archive requires normal shutdown and successful write access.</p>
+<h3>Are diagnostic data automatically sent to GitHub?</h3>
+<p>No. Exports and recordings stay local. Creating an issue is voluntary. Do not publicly attach private original recordings; agree on a confidential handover first if needed. Only explicitly approved and reviewed material is shared publicly.</p>
+<h3>Is SDS Doctor an official Suzuki tool or a freely licensed manufacturer database?</h3>
+<p>No official manufacturer approval is claimed. SDS Doctor is free of charge and closed source; its source remains private. Free-of-charge availability is not an open-source release. See <a href="EN-Copyright-and-licensing.html">Copyright and licensing</a>.</p>
+<h3>How does the new update check work?</h3>
+<p>It is integrated locally; the complete local software run and automated HTTP/SHA256 and DE/EN GUI checks have passed. The 0.1.23 presentation changes are assessed separately; publication has still not been approved. The asynchronous startup check runs at most once within 24 hours; <strong>Settings</strong> offers manual checking and an automatic-check toggle. Beta/prerelease versions are optional. You can switch between stable and beta during a check; its result follows the channel selected when the check finishes. A badge appears beside the version display, versions are compared using SemVer, and original release notes retain their published language.</p>
+<h3>Why can I not use an update during playback?</h3>
+<p>Checking and downloading may run alongside diagnostics. Using/installing remains blocked by any loaded diagnostic or playback session, recording, reconnection, transport task, simulation or workshop test. Save data, close the session and end active operations normally. Paused or completed playback is still a loaded session.</p>
+<h3>Is installation automatic after downloading?</h3>
+<p>No. Downloads come only from official public SDS Doctor release assets or approved GitHub CDN redirects. Only after successful <code>SHA256SUMS</code> verification and further explicit confirmation does setup start interactively, or the portable option open Explorer. After closing the application normally, you must extract portable files manually into their own folder.</p>
+<h3>What do Skip and Remind me tomorrow do?</h3>
+<p>Skipping applies to that version until a manual check or a newer version. Remind me tomorrow postpones the notice until tomorrow and may replace an earlier skip choice for the same version. Choices are stored locally in <code>%LOCALAPPDATA%\KradScan\update-settings.json</code>. No vehicle data or telemetry is sent to the update provider; existing captures, adapter settings and reset locks are retained.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="DE-FAQ.html">Deutsch</a> · <a href="EN-Contributing.html">Previous: Contributing</a> · <a href="EN-Version-history.html">Next: Version history</a></p>
+<h3>How do I change the display size?</h3>
+<p>Choose <strong>Compact – default</strong>, <strong>Normal</strong> or <strong>Large</strong> under <strong>Settings → Appearance</strong>. Fonts, spacing, cards and controls update immediately; the selection survives restart. An active diagnostic session is not reconnected. Chart heights and raw data remain unchanged.</p>
+<h3>Why does navigation scroll in a small window?</h3>
+<p>Navigation scrolls separately only when all entries cannot fit in the remaining height. Copyright and support links remain visible at the bottom. The main content has one vertical scrolling area; wide tables may scroll horizontally.</p>
+<h3>Display sizes compared</h3>
+<p>Actual captures of running version 0.1.23, 1366 × 768. Source: synthetic SIMULATION recording; no connected vehicle.</p>
+<p><img src="../../wiki/images/en-appearance-compact.png" alt="Compact"></p>
+<p><img src="../../wiki/images/en-appearance-normal.png" alt="Normal"></p>
+<p><img src="../../wiki/images/en-appearance-large.png" alt="Large"></p>
+<h2>Public Beta: workshop test mode</h2>
+<p>Settings → Workshop test mode → Enable workshop test mode. Read the warning and explicitly select its checkbox; only then can Enable test mode be selected. Disabled by default. Acknowledgement applies to the current connection only and expires after restart, connection loss or a new connection. It is never persisted. Disabling an active test still follows the existing cancellation/reset path.</p>
+<p>Actuator tests remains visible offline. Simulation is independent of workshop mode. This mode grants no additional physical commands: only the existing C90 PAIR profile for exact ECU 32920-10F1 remains eligible, together with fresh live safety data, a stationary motorcycle, engine off, neutral, the time limit and automatic monitoring. All 398 mappings remain; other actions are simulation.</p>
+<p>The owner reports a physical PAIR test on his 2007 Suzuki Intruder C90: audible valve operation and captured response telegrams. This is owner-reported evidence, not independent repeat vehicle validation of this Beta. A positive ACK is not independently verified mechanical reset. Unconfirmed reset is logged persistently and blocks further physical tests after restart and reconnection. Do not remove lock files to bypass this protection.</p>
+</main></html>

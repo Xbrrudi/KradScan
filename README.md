@@ -1,44 +1,81 @@
-# KradScan
-**Motorrad-Diagnose für Suzuki SDS / K-Line | Motorcycle diagnostics for Suzuki SDS / K-Line**
+# SDS Doctor 0.1.23 - Public Beta
+
+**Diagnosesoftware für Suzuki-Motorräder · Suzuki Motorcycle Diagnostics**
+
+Kostenlose, unabhängig entwickelte Windows-Diagnosesoftware mit Schwerpunkt Suzuki SDS/K-Line. Früherer Entwicklungsname: KradScan. Kein offizielles oder von Suzuki autorisiertes Produkt. **Die Public Beta ist vorbereitet, aber noch nicht öffentlich freigegeben.** Fertige Pakete erscheinen erst nach abschließender Abnahme in den [offiziellen Releases](https://github.com/Xbrrudi/SDS-Doctor/releases).
 
 ## Deutsch
 
-KradScan ist ein privates Hobbyprojekt, das als Nebenprodukt meines digitalen Zusatzcockpits für die Suzuki Intruder C90 (Baujahr 2007) entstanden ist. Ich komme aus dem [Intruderforum](https://www.intruderforum.de/) und möchte meine Erfahrungen mit anderen Motorradfahrern teilen.
+### Entstehung
 
-Mein Ziel ist zunächst eine zuverlässige Diagnose an meiner eigenen Maschine. Der Schwerpunkt liegt auf älteren Suzuki-Motorrädern (etwa bis 2009), die SDS über K-Line unterstützen. Eine pauschale Kompatibilität aller Modelle wird nicht versprochen.
+SDS Doctor entstand ursprünglich als Nebenprodukt der Emulatoren und Testwerkzeuge, die zur Entwicklung meines digitalen Zusatzcockpits für die Suzuki Intruder C90 benötigt wurden. Das Werkzeug wurde zunächst zum Auslesen, Aufzeichnen und Testen von Live-Daten verwendet und anschließend zu einer eigenständigen Windows-Diagnosesoftware weiterentwickelt. Das Projekt stammt aus dem Umfeld des [Intruderforums](https://www.intruderforum.de/). Das unabhängige [Intruder-Cockpit-Projekt](https://github.com/Xbrrudi/Intruder-Cockpit) bleibt ein eigenständiges Projekt.
 
-### Funktionen in Entwicklung
+### Funktionsumfang und Kosten
 
-- Live-Messwerte und Messwertverläufe
-- Fehlercodes, Status und Freeze-Frames
-- Lokale Aufzeichnung, Export und Wiedergabe
-- USB-KKL (FTDI) und Bluetooth-SPP/ELM327 (Veepeak)
-- Automatische ECU-Erkennung und Wiederverbindung
-- Experimentelle Werkstattfunktionen für exakt geprüfte Steuergeräte
-- Deutsch und Englisch
+Die kompilierte Anwendung ist kostenlos und Closed Source: keine Registrierung, kein Abonnement, keine Telemetrie und kein automatischer Upload von Diagnoseaufzeichnungen. Freiwillige Fehlerberichte und Aufzeichnungen können nach eigener Datenschutzprüfung über [Issues](https://github.com/Xbrrudi/SDS-Doctor/issues) bereitgestellt werden.
 
-Die C90 wurde bislang unter anderem im Leerlauf getestet. Die weiteren Profile und Funktionen müssen am jeweiligen Fahrzeug überprüft werden. Es handelt sich nicht um ein offizielles Suzuki-Produkt und nicht um einen Ersatz für das Werkstatthandbuch.
+- 84 exakte Steuergeräteprofile; automatische ECU-Erkennung über SDS/K-Line.
+- USB-KKL sowie ELM327/Veepeak mit geeigneten Windows-Treibern und fahrzeugspezifischem Anschlusskabel.
+- Live-Daten, Einheiten, animierte Messwertverläufe und drei Darstellungsgrößen: Kompakt, Normal, Groß.
+- Fehlercodes, Fehlerstatus, Fehleraufzeichnung, Freeze-Frames und gesperrtes/fahrzeugspezifisch freigegebenes Löschen.
+- Stellgliedsimulation und ausdrücklich bestätigter Werkstatt-Testmodus; vorhandene fahrzeugspezifische Bedingungen, Zeitgrenzen, Abbruchüberwachung und Rückstellsperren bleiben verbindlich. Keine zusätzlichen realen Stellgliedfreigaben.
+- Fahrzeugverwaltung und Fahrzeughistorie, manuelle/automatische Aufzeichnungen mit Auslösern, Export und Wiedergabe alter und neuer Aufzeichnungen.
+- Aufzeichnungsvergleich, lokale Diagnoseberichte, PDF-Ausgabe, Druck und Sicherung/Wiederherstellung.
+- Sofortige deutsche/englische Sprachwahl, lokale Einstellungen und optionale automatische tägliche bzw. manuelle Updateprüfung.
 
-### Download und Rückmeldungen
+### Installation, Daten und Updates
 
-KradScan soll kostenlos zur Verfügung stehen. Sobald eine freigegebene Windows-Version vorliegt, findet ihr sie unter [Releases](https://github.com/Xbrrudi/KradScan/releases). Derzeit befindet sich das Projekt in der Entwicklung.
+Windows 10 22H2 x64 oder Windows 11 x64. `SDS-Doctor-0.1.23-Setup-win-x64.exe` ist der vollständige Offline-Installer. Neuinstallationen verwenden standardmäßig `C:\Program Files\SDS Doctor`; dafür sind Administratorrechte erforderlich. Eine bestehende Installation wird mit derselben Installationsidentität, demselben Installationsbereich und grundsätzlich demselben Verzeichnis aktualisiert. Eine ausdrücklich gewählte Installation nur für den aktuellen Benutzer ist möglich.
 
-Wer bei der Erprobung helfen möchte, kann unter [Issues](https://github.com/Xbrrudi/KradScan/issues) das Motorrad, Baujahr, ECU-Kennung, Adapter und beobachtetes Verhalten angeben. Diagnoseaufzeichnungen nach Prüfung auf persönliche Daten freiwillig anhängen. Issues sind öffentlich. Keine persönlichen Daten, Seriennummern, Kennzeichen oder unberechtigt weitergegebenen Dateien veröffentlichen.
+Alternativ `SDS-Doctor-0.1.23-Portable-win-x64.zip` vollständig entpacken und `SDSDoctor.exe` ohne Administratorrechte starten. Beide Pakete enthalten self-contained .NET und Fixed WebView2; Setup enthält zusätzlich den vollständigen Evergreen-Standalone-Offlineinstaller. Keine Python- oder separate .NET-Installation. Installation, lokale Diagnose, Wiedergabe und PDF benötigen kein Internet. Passende Adaptertreiber müssen vor dem Offlineeinsatz vorhanden sein; FTDI/CH340/CH341 sind nicht gebündelt. Eine geeignete neuere Runtime bzw. ein neuerer geeigneter Treiber wird nicht zurückgestuft.
+
+Bestehende persönliche Daten und Rückstellsperren behalten ihre kompatiblen Speicherorte und Formate. Vor einem Installationswechsel bzw. ersten Programmstart erfolgt eine geprüfte, nur kopierende Sicherung vorhandener Daten; bei Fehlern werden Originaldaten nicht verschoben oder gelöscht. Ein erzwungener Wechsel zwischen Benutzer-/Maschineninstallation wird bei vorhandener Installation abgelehnt. Details: [Migration Deutsch](https://github.com/Xbrrudi/SDS-Doctor/wiki/DE-Migration).
+
+Updates verwenden ausschließlich tatsächlich veröffentlichte Releases aus `Xbrrudi/SDS-Doctor`, prüfen SHA256 und erfordern vor Installation ausdrückliche Zustimmung sowie beendete Diagnose, Aufzeichnung und Stellgliedtests. Entwürfe werden nicht angeboten. Beta-Versionen sind optional. Überspringen und später erinnern bleiben möglich; Netzfehler blockieren keine Diagnose.
+
+### Prüfstatus, Sicherheit und Rechte
+
+84 Profildefinitionen sind keine Bestätigung von 84 praktisch geprüften Motorrädern. Die [Fahrzeugliste](https://github.com/Xbrrudi/SDS-Doctor/wiki/DE-Unterstuetzte-Motorraeder) unterscheidet automatisierte Tests, Aufzeichnungen, Besitzerberichte und noch ungeprüfte Profile. Historische C90-Aufzeichnungen und der Besitzerbericht zum PAIR-Test sind kein neuer unabhängiger Fahrzeugtest dieser Beta. Saubere Windows-10-/11-Offline-Systeme und neue praktische Fahrzeug-/Adapterabnahmen bleiben offen. Simulation ist keine Fahrzeugvalidierung.
+
+Nutzungshinweise beim ersten normalen Start und im Setup lesen. Herstelleranweisungen und fachgerechte Diagnose bleiben maßgeblich; Stellgliedtests nie während der Fahrt. Rückstellfehler und persistente Sperren beachten. Die Software ist nicht als fehlerfrei oder universell fahrzeugkompatibel abgenommen. Der Nutzungshinweis wurde nicht anwaltlich geprüft. Die internationale markenrechtliche Freigabe und bestehende Rechtefragen an Profildaten/Fremdbestandteilen bleiben offen; es wird keine vollständige Rechtefreigabe behauptet.
+
+[Deutsche Wiki](https://github.com/Xbrrudi/SDS-Doctor/wiki/DE-Startseite) · [Installation](https://github.com/Xbrrudi/SDS-Doctor/wiki/DE-Installation) · [Fehlerbehebung](https://github.com/Xbrrudi/SDS-Doctor/wiki/DE-Fehlerbehebung). Die vollständige zweisprachige Wiki und PDF-Handbücher liegen auch offline im Paket. Drittanbieterhinweise: `THIRD-PARTY-NOTICES.md` und `licenses/`.
 
 ## English
 
-KradScan is a personal hobby project that grew out of my digital auxiliary dashboard for the 2007 Suzuki Intruder C90. I am a member of the [Intruder forum](https://www.intruderforum.de/) community and would like to share my experience with other riders.
+### Origins
 
-The initial goal is reliable diagnostics for my own motorcycle. The focus is older Suzuki motorcycles (roughly up to 2009) using SDS over K-Line, not universal compatibility.
+SDS Doctor originally grew out of the emulators and test tools needed to develop my digital add-on cockpit for the Suzuki Intruder C90. It was first used to read, record and test live data, then developed into standalone Windows diagnostic software. The project originated in the [Intruderforum community](https://www.intruderforum.de/). The separate [Intruder Cockpit project](https://github.com/Xbrrudi/Intruder-Cockpit) remains independent.
 
-Features in development include live data and charts, fault codes and freeze frames, local logging, exports and replay, USB KKL (FTDI) and Bluetooth SPP/ELM327 (Veepeak), automatic ECU identification and reconnection, limited experimental workshop features, and German/English UI.
+### Features and availability
 
-The C90 has been tested at idle; additional profiles and functions require vehicle-specific verification. This is not an official Suzuki product and is not a replacement for the service manual.
+The compiled application is free of charge and closed source: no registration, no subscription, no telemetry and no automatic upload of diagnostic recordings. Voluntary feedback and recordings may be submitted through [Issues](https://github.com/Xbrrudi/SDS-Doctor/issues) after checking them for private information. This is independent software, not an official or Suzuki-authorized product. **The Public Beta is prepared but not yet approved for public distribution.** Only owner-approved packages will appear in [official releases](https://github.com/Xbrrudi/SDS-Doctor/releases).
 
-KradScan is intended to be free of charge. Approved Windows downloads will be available under [Releases](https://github.com/Xbrrudi/KradScan/releases). Development is ongoing.
+- 84 exact ECU profiles, automatic ECU detection and SDS/K-Line diagnostics.
+- USB-KKL and ELM327/Veepeak with suitable Windows drivers and vehicle-specific cabling.
+- Live measurements, units, animated charts and Compact, Normal and Large display modes.
+- Fault codes/status, fault recording, freeze frames and guarded vehicle-specific clearing.
+- Actuator simulation and explicit workshop-mode confirmation; existing vehicle requirements, duration limits, disconnect monitoring and persistent reset locks remain mandatory. No additional physical actuator permissions.
+- Vehicle management/history, manual and triggered automatic recording, export and playback of existing recordings.
+- Recording comparison, local diagnostic reports, PDF/printing, backup and restore.
+- Immediate German/English switching, persistent preferences and optional daily/manual update checks.
 
-To help, open an [issue](https://github.com/Xbrrudi/KradScan/issues) with your motorcycle model, year, ECU ID, adapter and observed behaviour. Attach diagnostic logs only after reviewing them for personal information; issues are public. Do not publish personal data, serial numbers, registration numbers or files you are not entitled to share.
+### Installation, preserved data and updates
 
----
+Windows 10 22H2 x64 or Windows 11 x64. `SDS-Doctor-0.1.23-Setup-win-x64.exe` is the complete offline installer. Fresh installations default to `C:\Program Files\SDS Doctor` and require administrator rights. Existing installations retain their identity, install scope and normally their existing directory. An explicitly selected current-user installation is also supported.
 
-© 2026 Xbrrudi · KradScan
+Alternatively, fully extract `SDS-Doctor-0.1.23-Portable-win-x64.zip` and run `SDSDoctor.exe` without elevation. Both packages contain self-contained .NET and Fixed WebView2; Setup additionally contains the full Evergreen standalone offline installer. No Python or separate .NET installation is needed. Installation, local diagnostics, playback and PDF generation work without internet. Obtain adapter drivers before offline use; FTDI/CH340/CH341 are not bundled. Suitable newer runtimes/drivers are not downgraded.
+
+Personal data, preferences and reset locks retain their compatible locations and formats. Existing data receives a verified copy-only backup before an installation transition or first application start; failures never move or delete originals. Forced switches between per-user and machine-wide installation are refused when another scope is already registered. See [English migration guide](https://github.com/Xbrrudi/SDS-Doctor/wiki/EN-Migration).
+
+Updates exclusively use published releases from `Xbrrudi/SDS-Doctor`, verify SHA256, require explicit approval and remain blocked during diagnostics, recording or actuator activity. Drafts are ignored. Beta selection, skipped versions and reminders remain available. Network failures do not interrupt diagnostics.
+
+### Evidence, safety and rights
+
+84 profile definitions do not mean 84 physically validated motorcycles. The [vehicle list](https://github.com/Xbrrudi/SDS-Doctor/wiki/EN-Supported-motorcycles) distinguishes automated tests, recordings, owner reports and untested profiles. Historic C90 captures and the owner's PAIR report are not new independent physical validation of this Beta. Clean Windows 10/11 offline acceptance and new vehicle/adapter tests remain open. Simulation is not physical validation.
+
+Read the usage notice on first normal startup and in Setup. Manufacturer instructions and professional diagnostics remain essential; never perform actuator tests while riding. Observe reset failures and persistent interlocks. Error-free operation or universal vehicle compatibility is not claimed. The usage notice has not received legal review. International trademark clearance and existing rights questions concerning profile data/third-party components remain open; no blanket rights clearance is asserted.
+
+[English wiki](https://github.com/Xbrrudi/SDS-Doctor/wiki/EN-Home) · [Installation](https://github.com/Xbrrudi/SDS-Doctor/wiki/EN-Installation) · [Troubleshooting](https://github.com/Xbrrudi/SDS-Doctor/wiki/EN-Troubleshooting). Complete bilingual Wiki content and PDF manuals are also included offline. Third-party notices: `THIRD-PARTY-NOTICES.md` and `licenses/`.
+
+© 2026 Xbrrudi · SDS Doctor

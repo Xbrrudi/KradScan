@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-Freeze-frames</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Freeze frames</h1>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Freeze-Frames.html">Deutsch</a> · <a href="EN-Fault-memory.html">Previous: Fault memory</a> · <a href="EN-Actuator-tests.html">Next: Actuator tests</a></p>
+<h2>What a freeze frame contains</h2>
+<p>A freeze frame is an ECU-provided snapshot of stored operating conditions. It may contain temperature, engine speed, pressure or other profile-specific values around fault detection. Available values and their labels depend on the exact ECU and the definitions available for it. The application does not reconstruct missing readings.</p>
+<h2>Requesting and viewing snapshots</h2>
+<ol>
+<li>Establish a matching live connection or open a recording containing freeze-frame responses.</li>
+<li>Select <strong>Freeze frames</strong>.</li>
+<li>In a live session with a definition, choose <strong>Request freeze frames</strong>. This is explicitly a read operation and does not delete ECU data.</li>
+<li>Select a snapshot. Details include its identity, moment, fault association, readings, units, raw values and raw data.</li>
+<li>Follow the link to the associated fault or select another snapshot in the list.</li>
+</ol>
+<p>The application queries the twelve existing snapshot identities. Nonresponding identities remain empty. A profile does not necessarily support every snapshot type, so the query may produce fewer than twelve valid results.</p>
+<h2>Understanding associations</h2>
+<p>SDS Doctor links a snapshot to a fault group only using <strong>the same ECU, the same session segment and a valid fault code explicitly reported in the snapshot</strong>. Similar measurements or neighbouring records are not treated as proof of the same event. A snapshot may occur before a subsequent DTC query in the recording and still be associated using these keys.</p>
+<p>Empty or unresolved snapshots remain visible in the separate list. No invented measurement details are supplied without a valid fault association. Repeated snapshots remain separate evidence; their count is not automatically the number of physical defects.</p>
+<p>Moments such as “Before detection,” “At detection,” “After detection” and “Fixing” come from snapshot classification. They are not verified absolute timestamps. A record number is not a time in seconds either. Units and conversions are profile definitions, rather than an additional physical reference measurement.</p>
+<h2>Saving and limitations</h2>
+<p>The diagnostic export contains a freeze-frame overview and a separate freeze-measurement file. Active live recording also writes received snapshots incrementally. Save required data before clearing fault memory or switching sessions.</p>
+<p>Existing definitions and recording tests establish software interpretation of the supplied data. They do not confirm complete physical operation for every profile. See <a href="EN-Supported-motorcycles.html">Supported motorcycles</a>.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Freeze-Frames.html">Deutsch</a> · <a href="EN-Fault-memory.html">Previous: Fault memory</a> · <a href="EN-Actuator-tests.html">Next: Actuator tests</a></p>
+</main></html>

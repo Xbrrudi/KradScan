@@ -1,0 +1,67 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — DE-Aufzeichnungen</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Aufzeichnungen</h1>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Recordings.html">English</a> · <a href="DE-Stellgliedtests.html">Zurück: Stellgliedtests</a> · <a href="DE-Fehlerbehebung.html">Weiter: Fehlerbehebung</a></p>
+<h2>Live-Aufzeichnung erstellen</h2>
+<p>Unter <strong>Aufzeichnungen → Live-Aufzeichnung auf Festplatte</strong> vor einem Adaptertest oder Verbindungsversuch <strong>Aufzeichnung starten</strong> wählen. Die Kopfzeile zeigt die aktive Aufnahme. Nach der Diagnose <strong>Aufzeichnung beenden</strong> wählen und den angezeigten Speicherort prüfen.</p>
+<p>Jeder Start erzeugt einen neuen Ordner <code>SDS-…</code>. Bei der portablen Ausgabe liegt er in <code>KradScan-Logs</code> neben dem Programmordner, bei der installierten Ausgabe unter <code>%LOCALAPPDATA%\KradScan\Recordings</code>. <strong>Aufzeichnungen</strong> zeigt den tatsächlich verwendeten Aufnahmeort. Die Aufnahme bleibt bei Seitenwechseln, Trennen und erneutem Verbinden aktiv, bis sie ausdrücklich oder beim regulären Programmende beendet wird. Sie kann mehrere Diagnoseabschnitte enthalten. Ein fehlgeschlagener Verbindungsversuch ist als Diagnosebeleg ebenfalls wertvoll.</p>
+<table>
+<thead>
+<tr>
+<th>Datei</th>
+<th>Inhalt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Ereignisse.csv</code></td>
+<td>Start/Stopp, Status, Verbindungsversuche und Fehler</td>
+</tr>
+<tr>
+<td><code>Adapterprotokoll.txt</code></td>
+<td>Rohdialog des Adapters einschließlich Initialisierung</td>
+</tr>
+<tr>
+<td><code>Telegramme.csv</code></td>
+<td>Tatsächlich erfasste Telegramme mit Richtung und bekanntem ECU-Kontext</td>
+</tr>
+<tr>
+<td><code>Messwerte.csv</code></td>
+<td>Dekodierte Messwerte mit Einheit, Rohwert und Zuordnung</td>
+</tr>
+<tr>
+<td><code>Fehler.csv</code></td>
+<td>Tatsächlich empfangene DTC-Antworten</td>
+</tr>
+<tr>
+<td><code>Freeze-Frames.jsonl</code></td>
+<td>Empfangene Snapshots einschließlich Rohdaten</td>
+</tr>
+</tbody>
+</table>
+<p>Die Dateien werden fortlaufend geschrieben und synchronisiert. Ein harter Stromausfall kann dennoch noch nicht dauerhaft gespeicherte Daten kosten. Ein Speicherfehler beendet die Aufnahme und wird angezeigt; die fortlaufende Aufnahme ist dann nicht vollständig gespeichert. Prüfen Sie nach dem Start, dass keine Fehlermeldung vorliegt.</p>
+<h2>Automatische Sicherungen</h2>
+<p>Beim <strong>regulären Beenden</strong> wird die aktuelle Live-Sitzung mit empfangenen Telegrammen zusätzlich automatisch als vollständig wiederabspielbares Aufnahmeverzeichnis <code>SDS-Auto-…</code> im Aufnahmeordner gesichert. Dazu gehören die Rohtelegramme, Messwerte, Fehlerhistorie, Freeze-Frames und der vorhandene Adapterdialog. Diese Verzeichnisse bleiben über Updates erhalten und lassen sich unter <strong>Eigene Aufzeichnungen</strong> erneut öffnen. Die Wiedergabe rekonstruiert den gespeicherten Verlauf; sie stellt keine alten Werte als neue ECU-Antworten oder als aktuelle Fahrzeugverbindung wieder her.</p>
+<p>Diese Abschlusssicherung ersetzt nicht die fortlaufende manuelle Aufnahme vor dem Verbinden. Sie benötigt einen beschreibbaren Aufnahmeort und ein reguläres Programmende; bei Absturz oder Stromausfall ist sie nicht zugesagt. Offline-Replay wird nicht als neue Live-Aufzeichnung gesichert. Der C90-Werkstattmodus legt sein Journal weiterhin automatisch an; vor einem zulässigen C90-Löschauftrag werden Diagnosearchiv und erforderliche Live-Aufzeichnung angelegt bzw. geprüft.</p>
+<h2>Diagnose exportieren</h2>
+<p><strong>Exportieren</strong> erzeugt eine ZIP der Sitzungsdaten mit Telegrammen, Messwerten, Fehlerverlauf sowie Freeze-Übersicht und Freeze-Messwerten. Bei Live-Sitzungen kommt das Adapterprotokoll hinzu. Der Export löscht weder ECU-Daten noch lokale Dateien. Er ist auch nach einem fehlgeschlagenen Verbindungsaufbau hilfreich, wenn Adapterdialog vorhanden ist.</p>
+<p>Der Export sichert den Zustand zum Exportzeitpunkt. Für einen vollständigen Live-Mitschnitt ist die fortlaufende Aufnahme geeigneter; starten Sie diese möglichst vor dem Verbindungsversuch. Beenden und exportieren Sie vor einem bewussten Sitzungswechsel, wenn die bisherige Diagnose erhalten bleiben soll.</p>
+<h2>Vorhandene Aufzeichnungen abspielen</h2>
+<p>Unter <strong>Eigene Aufzeichnungen</strong> erscheinen gespeicherte Aufnahmeordner einschließlich <code>SDS-Auto-…</code> auch nach einem Neustart.</p>
+<p>Zusätzlich werden Aufnahmen aus den benutzerbezogen konfigurierten früheren Aufnahmeorten schreibgeschützt in <strong>Eigene Aufzeichnungen</strong> gefunden. Die Originalordner und Dateien werden dabei nicht verändert oder verschoben. Neue Aufnahmen der installierten Ausgabe entstehen weiterhin unter <code>%LOCALAPPDATA%\KradScan\Recordings</code>. Für ein Backup den tatsächlich angezeigten Aufnahmeort und gegebenenfalls den alten Ordner berücksichtigen.</p>
+<p>Eine noch aktive Aufnahme kann nicht gleichzeitig als gespeicherte Aufnahme geöffnet werden. Über <strong>Datei auswählen</strong> lassen sich außerdem folgende Formate laden:</p>
+<ul>
+<li>Ursprüngliche <code>.SDS</code>-Dateien: vollständige 65-Byte-Datensätze, maximal 5 MiB.</li>
+<li>Einzelne <code>Telegramme.csv</code> aus einem SDS-Doctor-Mitschnitt oder Export.</li>
+<li>SDS-Doctor-Diagnose-ZIP oder ZIP mit genau einer <code>Telegramme.csv</code>, maximal 32 MiB und 60000 Telegramme.</li>
+</ul>
+<p>ZIPs werden nicht als beliebige Dateien auf die Festplatte entpackt. Reine Adapterprotokolle ohne Telegramme sind kein Replay-Format. Die Wiedergabe dekodiert die gespeicherten <strong>Rohtelegramme erneut</strong>; sie vertraut nicht auf exportierte Messwertspalten und sendet keine Fahrzeugbefehle.</p>
+<p>Neue Telegrammdateien enthalten den bekannten ECU-Kontext. Alte Mitschnitte ohne Identitätsantwort oder ECU-Spalte können die passende <code>Ereignisse.csv</code> benötigen. Den ursprünglichen Ordner zusammenlassen oder vollständig als Original-ZIP bereitstellen; ECU-Zuordnung wird nicht geraten. Ein aufgezeichneter Sitzungswechsel setzt die ECU-Zuordnung zurück.</p>
+<p>Die Steuerung bietet Abspielen/Pause, Einzelschritt, Von vorn und Alles auswerten. Tempo und Animation folgen Datensatznummern, nicht belegten Originalzeitabständen. Das Replay-Ende zeigt die letzten gespeicherten Werte, keine aktuellen Fahrzeugdaten. Die In-Memory-Live-Sitzung ist auf 30000 Telegramme und das Adapterprotokoll auf 4 MiB begrenzt; ein vollständiger Festplattenmitschnitt ist davon zu unterscheiden.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Recordings.html">English</a> · <a href="DE-Stellgliedtests.html">Zurück: Stellgliedtests</a> · <a href="DE-Fehlerbehebung.html">Weiter: Fehlerbehebung</a></p>
+<h2>Entwicklungsstand 0.1.23 (noch nicht abgenommen)</h2>
+<p>Die lokale Fahrzeugdatenbank und Aufzeichnungsregeln befinden sich in Integration. Fahrzeuge dürfen dieselbe ECU-Kennung haben. Vor der Diagnose das richtige Fahrzeug auswählen. Grenzwerte gelten nur für tatsächlich gelieferte Messwerte; fehlende Werte lösen keinen Grenzwert aus. Regeln erzeugen ausschließlich Aufzeichnungen, keine Stellgliedbefehle. Vorlauf ist durch Zeit und Speicher begrenzt; ein Speicher- oder Warteschlangenfehler wird angezeigt. Bestehende manuelle Aufzeichnungen bleiben getrennt verfügbar. Vollständige Abnahmetests stehen noch aus.</p>
+<p>Volle Sitzungspuffer werden im Hintergrund archiviert, ohne den Adapter neu zu öffnen. Ein Schreibfehler wird im Programm angezeigt; der fehlgeschlagene Puffer bleibt zusätzlich im Arbeitsspeicher. Beim Beenden kann erneut gespeichert oder ein anderer Sicherungsordner gewählt werden. <strong>Ohne Sicherung beenden</strong> verwirft ausdrücklich noch ungesicherte Daten. Ein solcher Fehler ist keine Stromausfallgarantie: vor einem erzwungenen Prozessabbruch zuerst sichern.</p>
+<p>Vorhandene CSV-Spalten und Rohtelegramme bleiben kompatibel. Zusätzliche <code>DisplayName</code>-/<code>DisplayUnit</code>- und Beschreibungsfelder enthalten übersetzte Anzeigen. Wiederholter Import derselben Datei in dieselbe Fahrzeughistorie erzeugt keinen zweiten Eintrag. Fehlende Aufnahmezeitstempel bleiben unbekannt; das Importdatum wird nicht als Fehlerzeitpunkt ausgegeben. Ein optionaler Begleitdatensatz erhält aufgezeichnete Stellgliedereignisse für Wiedergabe und Vergleich.</p>
+<p>Ältere Aufnahmeorte werden benutzerbezogen in <code>legacy-recording-roots.json</code> gespeichert; Entwicklungsverzeichnisse sind nicht im Programm fest hinterlegt. Der bisherige benachbarte Aufnahmeordner bleibt automatisch lesbar. Nicht angeschlossene lokale Laufwerke bleiben konfiguriert. Updates erhalten diese Liste; externe Aufnahmen werden durch Deinstallation nicht gelöscht.</p>
+<p>Nach erfolgreicher Archivierung und Übernahme in die Fahrzeughistorie muss die vorherige Sitzung nicht dauerhaft im Arbeitsspeicher bleiben. Gesicherte Dateien und deren Wiedergabe bleiben vollständig erhalten. Bei einem Schreibfehler bleibt der ungesicherte Puffer weiterhin vollständig bis zur erfolgreichen Wiederherstellung erhalten; die Fehleranzeige und Wiederherstellung dürfen nicht umgangen werden.</p>
+</main></html>

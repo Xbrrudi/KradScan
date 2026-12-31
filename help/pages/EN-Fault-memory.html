@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-Fault-memory</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Fault memory</h1>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Fehlerspeicher.html">Deutsch</a> · <a href="EN-Live-data.html">Previous: Live data</a> · <a href="EN-Freeze-frames.html">Next: Freeze frames</a></p>
+<h2>Distinguish the latest response from history</h2>
+<p><strong>Fault memory</strong> shows both the latest valid DTC response and the session's earlier reports. <strong>No DTC response</strong> means the fault state has not been confirmed. Only a valid empty response may establish “No faults reported.” ECU identification or live readings do not substitute for a fault query.</p>
+<p>A code is shown with its status, category, qualifier and available definition. <strong>Current</strong>, <strong>Past</strong>, <strong>Pending (check profile)</strong> and <strong>Unclassified</strong> follow the existing SDS status rules. H/L is not automatically interpreted as an electrical cause. An unknown code remains unknown, and a report alone does not prove that a component is faulty.</p>
+<p>History is grouped by ECU, session segment and code. Selecting a fault displays status variants, first/latest occurrence, counts and linked freeze frames. Filters affect presentation rather than deleting recorded evidence. <strong>Not reported again</strong> does not prove a repair succeeded. Without a current response, history remains historical evidence.</p>
+<h2>Reading and freeze frames</h2>
+<p>A supported live session reads fault memory approximately every two seconds. A separate experimental read variant exists for the exact <strong>C90 ECU 32920-10F1</strong>. It is tried only after valid live data. A missing, rejected or malformed response stops further C90 DTC attempts for that session segment; the application does not claim that memory is empty.</p>
+<p>A freeze frame is linked only when ECU, session and explicitly reported fault code match. See <a href="EN-Freeze-frames.html">Freeze frames</a>. Message order alone does not establish the physical cause.</p>
+<h2>Experimental C90 clear function</h2>
+<p>Clearing is restricted to the exactly identified <strong>C90 ECU 32920-10F1</strong> and has not been physically validated on the vehicle. Other profiles receive no generic clear permission. Requirements include:</p>
+<ul>
+<li>An active matching live connection, fresh engine-off/gear-zero readings and a valid current DTC response containing faults.</li>
+<li>No active workshop test, unresolved reset state or existing clear request.</li>
+<li>Explicit user confirmation.</li>
+<li>Successful local archiving of the diagnostic export in the <code>DTC-Archiv</code> subfolder of the displayed recording location, plus active live recording before the request.</li>
+</ul>
+<p>The fault state and live conditions are checked again before the one-shot attempt. Fault memory is independently read afterwards. <strong>Only an exact positive ACK together with a valid empty follow-up response confirms clearing.</strong> An ACK while faults remain does not establish an empty memory. A timeout or communication loss produces an unconfirmed result, without automatic retry. Previously captured fault history is retained.</p>
+<p>Archive the diagnosis first and follow repair/workshop requirements. Do not bypass missing conditions by manipulating profiles, raw data or settings. An archived export is more useful for reporting a problem than repeated clearing.</p>
+<h2>Screenshot</h2>
+<p><img src="../../wiki/images/en-fehler.png" alt="Recorded fault-memory view"></p>
+<p><em>Fault view of the running C# application SDS Doctor 0.1.23, English: WebView2 CapturePreview from the production WinForms MainWindow using Fixed WebView2 159.0.4402.78. The source is the synthetic file “SIMULATION - GSX-R750 K9 - APS Fehler.SDS”. Faults and snapshots demonstrate software behaviour, not a new vehicle test.</em></p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Fehlerspeicher.html">Deutsch</a> · <a href="EN-Live-data.html">Previous: Live data</a> · <a href="EN-Freeze-frames.html">Next: Freeze frames</a></p>
+<h2>Development status 0.1.23 (not yet accepted)</h2>
+<p>Identical faults are grouped across reconnections by ECU, code and description variant. Original session groups, status bytes and freeze-frame associations remain available. Counts represent queries reporting the fault. A fault that is no longer reported remains in history. The new plain-text catalogue improves descriptions; generic Suzuki C-code candidates are not vehicle-specific confirmations. A fault code alone does not prove component failure.</p>
+</main></html>

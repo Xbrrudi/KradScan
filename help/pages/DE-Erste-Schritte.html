@@ -1,0 +1,33 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — DE-Erste-Schritte</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Erste Schritte</h1>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Getting-started.html">English</a> · <a href="DE-Installation.html">Zurück: Installation</a> · <a href="DE-Unterstuetzte-Motorraeder.html">Weiter: Unterstützte Motorräder</a></p>
+<h2>Zuerst ohne Fahrzeug ausprobieren</h2>
+<ol>
+<li>SDS Doctor starten und unter <strong>Einstellungen</strong> die Sprache wählen.</li>
+<li>Auf der <strong>Startseite</strong> oder unter <strong>Aufzeichnungen</strong> eine synthetische Beispieldatei öffnen.</li>
+<li>Die Wiedergabe über <strong>Pause</strong>, <strong>Einzelschritt</strong>, <strong>Von vorn</strong> und <strong>Alles auswerten</strong> bedienen.</li>
+<li><strong>Übersicht</strong>, <strong>Live-Daten</strong>, <strong>Fehlerspeicher</strong> und <strong>Freeze-Frames</strong> öffnen.</li>
+<li>Einen Diagnoseexport erstellen und diesen erneut öffnen.</li>
+</ol>
+<p>Eine Beispieldatei ist kein Fahrzeugnachweis. Messwerte einer Aufzeichnung beschreiben die gespeicherten Daten, nicht den Zustand eines jetzt angeschlossenen Motorrads. Die Wiedergabe sendet keine Fahrzeugbefehle.</p>
+<h2>Fahrzeug vorbereiten</h2>
+<p>Das Motorrad standsicher abstellen und die fahrzeugspezifischen Werkstattvorgaben beachten. Das passende Anschlusskabel verwenden. Für den ersten Verbindungsversuch den Motor ausgeschaltet lassen und die Zündung einschalten. Nur einen Adapter gleichzeitig mit der ECU verbinden. SDS Doctor während der Bedienung nicht als Ablenkung beim Fahren verwenden.</p>
+<p>Unter <a href="DE-Unterstuetzte-Motorraeder.html">Unterstützte Motorräder</a> den bisherigen Prüfstatus prüfen. Eine ähnliche Modellbezeichnung ist kein Beleg für identische ECU-Daten. Keine fremden Profile durch Umbenennen einer Aufzeichnung erzwingen.</p>
+<h2>Adapter wählen und verbinden</h2>
+<ol>
+<li>USB-KKL anstecken oder Veepeak/ELM327 unter Windows koppeln.</li>
+<li><strong>Adapter</strong> öffnen. Die COM-Port-Liste wird automatisch aktualisiert; bei Bedarf <strong>COM-Ports aktualisieren</strong> wählen.</li>
+<li>Den tatsächlichen Anschluss auswählen. Bei Bluetooth üblicherweise den <strong>ausgehenden</strong> seriellen Port verwenden; feste COM-Nummern gelten nicht für andere Rechner.</li>
+<li>Für ELM327 eine unterstützte Baudrate wählen: 9600, 38400 oder 115200. KKL verwendet 10400 Baud.</li>
+<li><strong>Adapter testen</strong> wählen. Ein erfolgreicher Adaptertest bestätigt die PC-Adapter-Verbindung, noch keine Kommunikation mit dem Motorrad.</li>
+<li><strong>Verbinden</strong> wählen und auf eine gültige Steuergerätekennung warten.</li>
+<li>Unter <strong>Übersicht</strong> ECU-Kennung, Modell und Prüfstatus lesen. Ein unbekanntes oder statisches Profil kann Rohtelegramme liefern, ohne freigegebene Live-Messwerte anzuzeigen.</li>
+</ol>
+<h2>Diagnose und Abschluss</h2>
+<p>Für einen nachvollziehbaren Mitschnitt vor dem Adaptertest unter <strong>Aufzeichnungen → Aufzeichnung starten</strong> beginnen. Dann Live-Daten ansehen, die letzte Fehlerabfrage und den Fehlerverlauf unterscheiden und Freeze-Frames bei Bedarf ausdrücklich abfragen. Fehler nicht allein zu Testzwecken löschen. Die Löschfunktion und der Werkstattmodus haben zusätzliche Bedingungen, die in ihren eigenen Wiki-Seiten erläutert werden.</p>
+<p>Zum Abschluss <strong>Trennen</strong> wählen, das Ende der Verbindung abwarten, die Aufnahme beenden und benötigte Daten exportieren. Ein manueller Verbindungsabbruch stoppt auch automatische Wiederverbindungsversuche. Bei einem Fehler den vollständigen Mitschnitt behalten und <a href="DE-Fehlerbehebung.html">Fehlerbehebung</a> lesen.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Getting-started.html">English</a> · <a href="DE-Installation.html">Zurück: Installation</a> · <a href="DE-Unterstuetzte-Motorraeder.html">Weiter: Unterstützte Motorräder</a></p>
+<p>Die Sprache lässt sich auch bei laufender Diagnose oder Wiedergabe unter Einstellungen umstellen. Schnell aufeinanderfolgende Sprachauswahlen werden der Reihe nach gespeichert; die zuletzt gewählte Sprache bleibt erhalten. Die Diagnosesitzung und ihre Rohdaten werden dabei nicht zurückgesetzt.</p>
+<h2>Darstellung auf Werkstatt-Laptops</h2>
+<p><strong>Kompakt</strong> ist voreingestellt. Unter Einstellungen → Darstellung bei Bedarf Normal oder Groß wählen; ein Neustart ist nicht nötig. Auf kleinen Fenstern nur den Inhalt scrollen. Ist die Navigation höher als der verfügbare Platz, kann auch sie gescrollt werden, während die Supportlinks sichtbar bleiben.</p>
+</main></html>

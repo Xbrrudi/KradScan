@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-Getting-started</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Getting started</h1>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Erste-Schritte.html">Deutsch</a> · <a href="EN-Installation.html">Previous: Installation</a> · <a href="EN-Supported-motorcycles.html">Next: Supported motorcycles</a></p>
+<h2>Try it without a motorcycle first</h2>
+<ol>
+<li>Start SDS Doctor and choose your language under <strong>Settings</strong>.</li>
+<li>Open a synthetic sample from <strong>Home</strong> or <strong>Recordings</strong>.</li>
+<li>Try <strong>Pause</strong>, <strong>Single step</strong>, <strong>Restart</strong> and <strong>Process all</strong>.</li>
+<li>Open <strong>Overview</strong>, <strong>Live data</strong>, <strong>Fault memory</strong> and <strong>Freeze frames</strong>.</li>
+<li>Create a diagnostic export and open that export again.</li>
+</ol>
+<p>A sample is not evidence of vehicle validation. Recorded measurements describe the saved data, not the current condition of a connected motorcycle. Playback sends no vehicle commands.</p>
+<h2>Prepare the vehicle</h2>
+<p>Park the motorcycle securely and follow its workshop instructions. Use the correct connector cable. Leave the engine off and switch the ignition on for the initial connection attempt. Connect only one adapter to the ECU at a time. Do not operate SDS Doctor as a distraction while riding.</p>
+<p>Check the documented validation status under <a href="EN-Supported-motorcycles.html">Supported motorcycles</a>. A similar model name does not prove that the ECU uses identical data. Do not force a different profile by renaming recordings.</p>
+<h2>Select and connect an adapter</h2>
+<ol>
+<li>Plug in USB-KKL or pair Veepeak/ELM327 in Windows.</li>
+<li>Open <strong>Adapter</strong>. The COM-port list refreshes automatically; use <strong>Refresh COM ports</strong> if needed.</li>
+<li>Select the actual port. Bluetooth normally uses the <strong>outgoing</strong> serial port; a fixed COM number from another PC is not transferable.</li>
+<li>For ELM327, select a supported baud rate: 9600, 38400 or 115200. KKL uses 10400 baud.</li>
+<li>Choose <strong>Test adapter</strong>. Success confirms PC-to-adapter access, rather than communication with the motorcycle.</li>
+<li>Choose <strong>Connect</strong> and wait for a valid ECU identity.</li>
+<li>Under <strong>Overview</strong>, read the ECU identity, model and validation status. An unknown or static profile may provide raw frames without approved decoded live readings.</li>
+</ol>
+<h2>Diagnose and finish</h2>
+<p>For a traceable capture, choose <strong>Recordings → Start recording</strong> before testing the adapter. Inspect live readings, distinguish the latest fault query from historical reports, and explicitly request freeze frames if needed. Do not clear faults just to try the button. Clearing and workshop mode have additional conditions documented on their respective pages.</p>
+<p>Finish by selecting <strong>Disconnect</strong>, waiting for communication to end, stopping recording and exporting any required data. Manual disconnection also cancels automatic reconnection attempts. If something fails, retain the full recording and read <a href="EN-Troubleshooting.html">Troubleshooting</a>.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Erste-Schritte.html">Deutsch</a> · <a href="EN-Installation.html">Previous: Installation</a> · <a href="EN-Supported-motorcycles.html">Next: Supported motorcycles</a></p>
+<p>You can change the language in Settings while diagnosis or playback is running. Rapid language selections are saved in order, and the last selected language is retained. The diagnostic session and its raw data are not reset.</p>
+<h2>Display on workshop laptops</h2>
+<p><strong>Compact</strong> is the default. Choose Normal or Large under Settings → Appearance when needed; no restart is required. Scroll the content in a small window. If navigation exceeds the available height it can scroll separately while support links remain visible.</p>
+</main></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-Recording-rules</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Automatic recording rules</h1>
+<p>Development status 0.1.23; new features are undergoing local acceptance. Manual recording remains separately available.</p>
+<ol>
+<li>Select the vehicle and stop diagnosis before editing rules.</li>
+<li>Under <strong>Recording rules</strong>, select that vehicle and choose <strong>Create rule</strong>.</li>
+<li>Enter a name and enable the rule.</li>
+<li>Add events or measurement conditions. AND requires simultaneous matches; OR requires any match.</li>
+<li>Set pre-trigger, post-trigger, minimum duration, maximum duration and cooldown, then save.</li>
+</ol>
+<p>Triggers include new faults, changed status bytes, thresholds, valid measurement changes including gear changes, observed engine starts/stops, connection loss/restoration and actuator events. An engine already running at the first measurement is not an observed start. Measurements and speed are available only when the profile supplies valid data. Missing measurements cannot satisfy thresholds. Thresholds use the displayed physical unit.</p>
+<p>Hysteresis prevents toggling near a threshold. Hold time is supported only for measurement thresholds; event conditions require zero hold time. Minimum and post-trigger durations apply after triggering; pre-trigger data is additional. Pre-trigger buffering is limited to 120 seconds and recording after a trigger to one hour. Cooldown and rearming prevent continuous retriggering. Further matches of an active rule may extend its post-trigger interval within its maximum duration.</p>
+<p>The pre-trigger buffer and writer queue are bounded. At most 16 automatic captures run simultaneously. File size, file count and total storage have limits; old captures are never deleted without asking. Storage and queue failures produce an error indication. Check the recordings and free storage. Partial captures found after a crash are marked as recovered; their last incomplete CSV line is discarded.</p>
+<p>Rules record data only. They never send actuator commands or extend write permissions. Automatic captures are associated with their vehicle and replayable as CSV files. The associated metadata file identifies the rule and trigger events.</p>
+<p><img src="../../wiki/images/en-triggers.png" alt="SDS Doctor 0.1.23"></p>
+<p>Actual running application using synthetic SIMULATION data; no vehicle test.</p>
+</main></html>

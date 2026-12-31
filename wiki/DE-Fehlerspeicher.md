@@ -1,0 +1,43 @@
+# Fehlerspeicher
+
+[Wiki](Home.md) · [English](EN-Fault-memory.md) · [Zurück: Live-Daten](DE-Live-Daten.md) · [Weiter: Freeze-Frames](DE-Freeze-Frames.md)
+
+## Letzte Antwort und Fehlerverlauf unterscheiden
+
+**Fehlerspeicher** zeigt einerseits die letzte gültige DTC-Antwort und andererseits den bisherigen Verlauf. **Keine DTC-Antwort** bedeutet, dass der Fehlerzustand nicht bestätigt ist. Erst eine gültige leere Antwort darf als „Keine Fehler gemeldet“ erscheinen. Eine ECU-Kennung oder laufende Live-Werte ersetzen keine Fehlerabfrage.
+
+Ein Fehlercode wird mit Status, Kategorie, Zusatz und verfügbarer Definition angezeigt. Die Kategorien **Aktuell**, **Früher**, **Wartend (Profil prüfen)** und **Nicht klassifiziert** beruhen auf den vorhandenen SDS-Statusregeln. H/L wird nicht pauschal als elektrische Ursache interpretiert. Ein unbekannter Code bleibt unbekannt; eine Fehlermeldung allein beweist keine defekte Komponente.
+
+Der Verlauf gruppiert nach ECU, Sitzungsabschnitt und Code. Auswahl eines Fehlers zeigt Statusvarianten, erste/letzte Meldung, Häufigkeit und zugeordnete Freeze-Frames. Filter reduzieren nur die Ansicht, nicht die Diagnoseaufzeichnung. **Nicht erneut gemeldet** beweist keine erfolgreiche Reparatur. Bei fehlender aktueller Antwort bleibt die Historie als Historie erhalten.
+
+## Lesen und Freeze-Frames
+
+Während einer unterstützten Live-Sitzung wird der Fehlerspeicher ungefähr alle zwei Sekunden gelesen. Für die C90 mit exakt **32920-10F1** existiert eine getrennte experimentelle Lesevariante. Sie wird erst nach gültigen Live-Daten versucht. Eine fehlende, abgelehnte oder formal ungültige Antwort beendet weitere C90-DTC-Versuche für diesen Sitzungsabschnitt; es wird kein leerer Speicher behauptet.
+
+Ein Freeze-Frame wird nur anhand passender ECU, Sitzung und explizitem gemeldeten Fehlercode zugeordnet. Siehe [Freeze-Frames](DE-Freeze-Frames.md). Die Reihenfolge von Meldungen erlaubt allein keine Aussage zur tatsächlichen Ursache.
+
+## Experimentelle C90-Löschfunktion
+
+Das Löschen ist auf die exakt erkannte **C90-ECU 32920-10F1** begrenzt und noch nicht physisch am Fahrzeug validiert. Andere Profile erhalten keine allgemeine Löschfreigabe. Es gelten mindestens:
+
+- Aktive passende Live-Verbindung, frische Motor-aus-/Gang-0-Daten und gültige aktuelle DTC-Antwort mit Fehlern.
+- Kein laufender Werkstatttest, kein offener Rückstellzustand und kein bereits laufender Löschauftrag.
+- Ausdrückliche Bestätigung durch den Benutzer.
+- Erfolgreiche lokale Sicherung des Diagnoseexports im Unterordner `DTC-Archiv` des angezeigten Aufnahmeorts und aktive Live-Aufzeichnung vor dem Auftrag.
+
+Vor dem einmaligen Löschversuch werden DTC-Zustand und Live-Bedingungen erneut geprüft. Danach wird der Fehlerspeicher separat nachgelesen. **Nur ein exaktes positives ACK zusammen mit einer gültigen leeren Nachleseantwort bestätigt den Löschvorgang.** ACK mit verbliebenen Fehlern bedeutet keine Fehlerfreiheit. Timeout oder Kommunikationsabbruch führen zu „nicht bestätigt“, ohne automatische Wiederholung. Der zuvor erfasste Fehlerverlauf bleibt erhalten.
+
+Vor dem Löschen Diagnose sichern und Reparatur-/Werkstattvorgaben beachten. Eine fehlende Freigabe nicht durch Manipulation von Profilen, Rohdaten oder gespeicherten Einstellungen umgehen. Zum Melden eines Problems ist der gesicherte Diagnoseexport hilfreicher als wiederholtes Löschen.
+
+## Screenshot
+
+![Fehlerspeicher im Replay](images/de-fehler.png)
+
+*Fehleransicht der tatsächlich laufenden C#-Anwendung SDS Doctor 0.1.23, Deutsch: WebView2-CapturePreview aus dem Produktions-MainWindow mit WinForms und Fixed WebView2 159.0.4402.78. Quelle ist die synthetische Datei „SIMULATION - GSX-R750 K9 - APS Fehler.SDS“. Fehler und Snapshots dienen der Software-Demonstration; kein neuer Fahrzeugtest.*
+
+---
+
+[Wiki](Home.md) · [English](EN-Fault-memory.md) · [Zurück: Live-Daten](DE-Live-Daten.md) · [Weiter: Freeze-Frames](DE-Freeze-Frames.md)
+
+## Entwicklungsstand 0.1.23 (noch nicht abgenommen)
+Identische Fehler werden über erneute Verbindungen hinweg nach ECU, Code und Beschreibungsvariante zusammengefasst. Die ursprünglichen Sitzungsgruppen, Statusbytes und Freeze-Frame-Verknüpfungen bleiben erhalten. Häufigkeit bezeichnet die Anzahl der Abfragen mit diesem Fehler. Ein nicht mehr gemeldeter Fehler bleibt in der Historie sichtbar. Der neue Klartextkatalog erweitert die Anzeige; allgemeine Suzuki-C-Code-Kandidaten gelten nicht als fahrzeugspezifisch bestätigt. Ein Fehlercode beweist keinen defekten Bauteil.

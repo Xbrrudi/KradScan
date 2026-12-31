@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-Version-history</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Version history</h1>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Versionshistorie.html">Deutsch</a> · <a href="EN-FAQ.html">Previous: FAQ</a> · <a href="EN-Copyright-and-licensing.html">Next: Copyright and licensing</a></p>
+<p>This overview describes user-facing changes. Earlier entries come from existing project documentation; they are not new vehicle validation of the C# port. SDS Doctor is distributed free of charge as a closed-source application. Version 0.1.21 is initially a local development and acceptance build, not a published GitHub release.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>User-facing change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.21 · local acceptance build</td>
+<td>Free-of-charge closed-source C# port using .NET 10 LTS and WebView2; Windows x64 portable package and bilingual setup. DE/EN selection, automatic live-session archiving, older-recording discovery and persistent reset locks. Newly integrated locally: public update checking with a 24-hour startup interval, manual checks, optional prereleases, SemVer, original release notes, package recommendation and SHA256SUMS verification. Fixed: switching stable/beta channels during a paginated check could lose an update offer. Selection now uses the channel active at completion; both switch directions have automated coverage. No automatic installation; further confirmation and full diagnostic-operation blocks apply. The complete local software run, HTTP/SHA256/DE/EN GUI checks and 32 setup-host checks have passed. Update checks use synthetic offers/test files; no actually published update was installed. The corrected updater build passed its two-hour simulation, including update-check offline errors and language changes during diagnostics. Final release approval remains open; no new vehicle approval or publication.</td>
+</tr>
+<tr>
+<td>0.1.20</td>
+<td>Separate runtime catalog with all 84 ECU profiles; technical mappings and write restrictions retained. Synthetic public samples separated from private regression data.</td>
+</tr>
+<tr>
+<td>0.1.19</td>
+<td>German/English, persistent language choice, copyright/project links and voluntary log sharing; restricted experimental C90 clearing with pre-clear archive and follow-up query.</td>
+</tr>
+<tr>
+<td>0.1.18</td>
+<td>Separate experimental C90 PAIR workshop mode with manual confirmation, short target duration, reset attempt, durable journal and lock on an unconfirmed outcome.</td>
+</tr>
+<tr>
+<td>0.1.17</td>
+<td>Profile-specific condition monitoring and simulated reset logic for condition, data and connection loss.</td>
+</tr>
+<tr>
+<td>0.1.16</td>
+<td>Actuator catalog and offline simulation with selectable response/failure scenarios; no generic physical actuator permission.</td>
+</tr>
+<tr>
+<td>0.1.15</td>
+<td>Reconnection after unintended loss using the same saved adapter, separate diagnostic segments and retained fault history.</td>
+</tr>
+<tr>
+<td>0.1.14</td>
+<td>Per-user last successful adapter settings and optional automatic connection.</td>
+</tr>
+<tr>
+<td>0.1.13</td>
+<td>ECU context retained in frame captures; actual identity response preserved when recording starts after connection.</td>
+</tr>
+<tr>
+<td>0.1.12</td>
+<td>Separate experimental C90 DTC read variant; missing/invalid responses stop further attempts for that session.</td>
+</tr>
+<tr>
+<td>0.1.11</td>
+<td>Selected C90 core readings based on a real idle capture: oil temperature and neutral; road/gear validation outstanding.</td>
+</tr>
+<tr>
+<td>0.1.10</td>
+<td>Fault groups by ECU/session/code, status variants and matching freeze-frame links.</td>
+</tr>
+<tr>
+<td>0.1.9</td>
+<td>Comparison of up to six measurement charts, observed minima/maxima and enlarged single-chart view.</td>
+</tr>
+<tr>
+<td>0.1.8</td>
+<td>Reopen saved personal captures; frame CSV and SDS Doctor ZIP import; portable build preparation for the then-current Python application.</td>
+</tr>
+<tr>
+<td>0.1.7</td>
+<td>Incremental manual live recording to disk, including adapter dialogue and failed connection attempts.</td>
+</tr>
+<tr>
+<td>0.1.6</td>
+<td>Fixed COM-port refresh on initial page opening.</td>
+</tr>
+<tr>
+<td>0.1.5</td>
+<td>Complete Windows COM list and registry fallback without unverified FTDI permission.</td>
+</tr>
+<tr>
+<td>0.1.4</td>
+<td>Automatic hotplug-aware port refresh with valid selections retained.</td>
+</tr>
+<tr>
+<td>0.1.3</td>
+<td>Read-only SDS live communication through KKL and ELM327, explicit freeze-frame requests and exported adapter log.</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>Continuous measurement trends in Overview and Live data, with a moving 350-record window, stable scaling and animation between playback steps.</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>SDS Doctor name and full web interface with subpages, filters and export.</td>
+</tr>
+<tr>
+<td>0.1.0</td>
+<td>First standalone diagnostic application with offline playback, profile identification, measurements, faults, freeze frames and CSV export.</td>
+</tr>
+</tbody>
+</table>
+<p>Changes to operation, profiles, safety conditions or package requirements are documented in both wiki languages alongside the functional change. A software change does not automatically raise a motorcycle's validation status.</p>
+<h2>Publication model</h2>
+<p>The public <a href="https://github.com/Xbrrudi/SDS-Doctor">SDS Doctor project</a> contains only explicitly approved finished packages and user information. Development, including source code, tests, internal documentation and build automation, remains private. GitHub Actions belong exclusively in the private development repository. Individually approved release files may be prepared as a draft after testing; publication requires final user approval. A passed test or a prepared wiki page does not trigger publication.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Versionshistorie.html">Deutsch</a> · <a href="EN-FAQ.html">Previous: FAQ</a> · <a href="EN-Copyright-and-licensing.html">Next: Copyright and licensing</a></p>
+<h2>0.1.23 – local acceptance candidate</h2>
+<p>One central content scroll area, compact default appearance, three immediate persistent display sizes and responsive pages/dialogs. Existing diagnostic features, profiles and safety permissions remain unchanged. Not publicly released.</p>
+<h2>0.1.23 – Public Beta (draft), 30 December 2026</h2>
+<ul>
+<li>Immediately switch between Compact, Normal and Large. One content scroller, fixed navigation and status bars.</li>
+<li>Explicit workshop-mode acknowledgement for each connection, revoked after restart or connection loss. Existing C90 PAIR guards, monitoring and reset locks remain; no further physical actuator actions.</li>
+<li>Versioned first-launch usage notice, including Portable, Setup and Settings, in German and English.</li>
+<li>Offline installer with visible phases, measured extraction/copy progress, animated startup checks, accessible logs and recovery after failure. Self-contained .NET, Fixed WebView2 and the complete Evergreen standalone installer included.</li>
+<li>All 84 profiles and 398 actuator mappings retained. No telemetry or automatic vehicle-data upload. Six prepared bilingual feedback templates.</li>
+<li>Clean offline Windows 10/11, practical Beta vehicle acceptance and outstanding rights review remain separate requirements. Unpublished prerelease draft only; publication requires owner approval.</li>
+</ul>
+<h3>Application icon</h3>
+<p>The newly approved artwork is used for the application, windows, taskbar and shortcuts. Existing shortcuts targeting the same EXE inherit the icon when program files are replaced. If Windows caches the old icon, recreate the shortcut or unpin and repin the taskbar item. Current screenshots show the actual running SDS Doctor application with synthetic SIMULATION data.</p>
+<p>The outer white icon corners are transparent, including the antialiased contour without a white fringe. The artwork is preserved. The PNG and all seven 32-bit ICO sizes include true alpha. The version remains 0.1.23.</p>
+<h2>0.1.23 - Renamed to SDS Doctor</h2>
+<p>Product, EXE, installer, Portable, update destination and documentation have been consistently renamed. The version remains unchanged before the first public approval. The approved transparent artwork is byte-identical. Install identity, user-data locations, recording formats and safety limits remain compatible; transition creates a verified copy-only backup. All current application images were captured again from the renamed application. New offline manuals contain the complete Wiki content. Physical vehicle and clean Windows offline acceptance and unresolved rights remain open.</p>
+</main></html>

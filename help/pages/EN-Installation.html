@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-Installation</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Installation, updates and removal</h1>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Installation.html">Deutsch</a> · <a href="EN-Getting-started.html">Getting started</a></p>
+<p>SDS Doctor 0.1.23 is an internal acceptance candidate. <strong>No approved public download yet.</strong> After approval use only <a href="https://github.com/Xbrrudi/SDS-Doctor/releases">official SDS Doctor releases</a> and check SHA256SUMS.txt. The compiled application is free of charge and closed source; users need no access to private development.</p>
+<h2>Requirements</h2>
+<p>Windows 10 22H2 x64 or Windows 11 x64 supporting .NET 10/WebView2; ARM64 and other operating systems are not accepted targets. Allow several GiB for extraction, installation and the temporary startup check (at least 8 GiB recommended, plus recordings). Program files occupy roughly 1.1 GB. Live diagnostics additionally requires a suitable adapter, Windows driver and vehicle-specific cable.</p>
+<p><strong>No Python, Node.js, developer tools, separate .NET or internet is needed for installation, playback, vehicle management or PDF generation.</strong> Both packages include self-contained .NET 10.0.16 and Fixed WebView2 159.0.4402.78. Setup also includes Microsoft's complete signed Evergreen offline installer. There is no online WebView2 bootstrapper.</p>
+<p>Clean Windows 10/11 systems with no network or installed runtimes have <strong>not been practically accepted</strong>, because no test VMs are available. A developer host or Actions runner does not replace those tests; public publication remains blocked.</p>
+<h2>Completely offline setup</h2>
+<ol>
+<li>Download the Setup EXE and SHA256SUMS at home, verify the checksum and copy them to the target computer.</li>
+<li>End diagnostics and recording, back up personal data and close SDS Doctor.</li>
+<li>Run SDS-Doctor-0.1.23-Setup-win-x64.exe and choose Deutsch or English. Fresh installation defaults to C:\Program Files\SDS Doctor with administrator rights; an explicitly selected current-user install is also supported. Existing installations automatically retain their previous scope and directory.</li>
+<li>A sufficiently recent installed Evergreen Runtime is detected and never downgraded. Otherwise the complete bundled Microsoft installer runs. Follow Windows permission/restart prompts. The included Fixed Runtime provides a local fallback.</li>
+<li>Setup first extracts and runs the candidate in a temporary directory, checking the actual renderer, JavaScript and local database before changing an existing installation. Another startup check runs in the installed location. A failed check must not report success. Keep the installation log and do not proceed with live diagnostics following an error.</li>
+<li>After successful setup start SDS Doctor and play a SIMULATION example. Review language, data locations and vehicle selection.</li>
+</ol>
+<p>Setup itself downloads no components. The optional FTDI information link opens the vendor page only on explicit request; obtain drivers in advance for an offline garage. FTDI and CH340/CH341 are not bundled because redistribution permission has not been conclusively reviewed. Use suitable official drivers or Windows Update; do not replace newer appropriate drivers. See <a href="EN-Diagnostic-adapters.html">Diagnostic adapters</a>.</p>
+<h2>Portable ZIP</h2>
+<p>Fully extract SDS-Doctor-0.1.23-Portable-win-x64.zip into its own folder, preserving every subfolder. Do not start inside the ZIP. Open SDSDoctor.exe. Fixed WebView2 is included, so installed Evergreen is unnecessary. Application startup applies the Windows AppContainer read permissions required by its bundled runtime. For startup issues review the actual error and the extracted directory. Do not disable security mechanisms. Portable updates require a complete new package in a new directory.</p>
+<h2>Personal data and backup</h2>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Language, adapter and display</td>
+<td>%LOCALAPPDATA%\KradScan\connection.json, preferences.json</td>
+</tr>
+<tr>
+<td>Update preferences</td>
+<td>%LOCALAPPDATA%\KradScan\update-settings.json</td>
+</tr>
+<tr>
+<td>Vehicles, history, rules and reports</td>
+<td>%LOCALAPPDATA%\KradScan\Fleet</td>
+</tr>
+<tr>
+<td>Browser profile</td>
+<td>%LOCALAPPDATA%\KradScan\WebView2</td>
+</tr>
+<tr>
+<td>Installed-edition recordings</td>
+<td>%LOCALAPPDATA%\KradScan\Recordings</td>
+</tr>
+<tr>
+<td>Portable recordings</td>
+<td>KradScan-Logs beside the program folder</td>
+</tr>
+<tr>
+<td>Additional reset lock</td>
+<td>%LOCALAPPDATA%\KradScan\Werkstatt-Rueckstellung-offen.json</td>
+</tr>
+</tbody>
+</table>
+<p>The interface shows the actual capture location. Older recordings are additionally discovered read-only. Vehicle backup under My vehicles covers Fleet and its assets. Copy program preferences and external recording folders separately. An ECU identifier does not uniquely identify a motorcycle.</p>
+<h2>Automatic update checks</h2>
+<p><img src="../../wiki/images/en-updates.png" alt="Update preferences in the running application"></p>
+<p>Actual 0.1.23 application capture using synthetic playback and an HTTP test response; no vehicle or public-update installation test.</p>
+<p>Checks are asynchronous at startup, at most once in 24 hours; Settings offers disabling and manual checking. Stable/beta, SemVer, release notes, Setup/Portable selection, skip version and remind tomorrow are available. Only approved public releases of Xbrrudi/SDS-Doctor are offered; drafts remain invisible. Network errors do not affect startup or diagnostics. Original release notes retain their published language.</p>
+<p>In-app downloads must match SHA256SUMS and are hashed again before use. Installation is never automatic and requires additional consent. Every loaded diagnostic/playback session, recording, reconnection, transport/workshop/simulation operation or data-maintenance activity blocks use. Save data, disconnect, end operations and close the session first. Setup launches interactively; Portable only opens Explorer for manual extraction. No vehicle-data upload and no telemetry.</p>
+<h2>Updating and removal</h2>
+<p>Updates preserve vehicles, history, reports, triggers, settings, adapter configuration, recordings and reset locks. Switching Portable/Setup does not automatically move external recordings. Do not allow two versions to use the same COM port.</p>
+<p>Remove through Windows → Settings → Apps → SDS Doctor. The dialog offers keeping or deleting personal data; <strong>No keeps the data</strong>, Cancel aborts. Removal only covers known owned data for the current Windows user. External recording folders, shared runtimes and drivers remain. <strong>Pending reset locks remain even when personal-data deletion is chosen.</strong> Reinstalling or deleting a marker does not establish mechanical reset. Silent removal keeps data by default; explicit administrative automation is documented separately.</p>
+<p>Portable has no uninstaller. After normal shutdown remove only its program directory; first preserve neighbouring recordings and separate per-user data. See <a href="EN-Troubleshooting.html">Troubleshooting</a>.</p>
+<p>Updates retain the previous program directory as a neighbouring before-update recovery copy. It requires additional disk space and does not confirm any vehicle state. Remove this old program copy manually only after validating the new installation and preserving any needed personal files. Failed installed startup checks explicitly restore the previous program and registration; retain the setup log and separated failed copy.</p>
+<p>Runtime selection: the application prefers its fully bundled Fixed WebView2 Runtime. Evergreen remains available as an installed alternative and is not downgraded by SDS Doctor. The bundled Fixed version requires security updates through complete new SDS Doctor packages.</p>
+<h2>Updating from 0.1.22 to 0.1.23</h2>
+<p>Display size is an additional field in the existing local preferences. Older files without this field use compact mode. Updating does not delete settings, vehicles, triggers or recordings. The fully offline installation mechanism and required adapter drivers remain unchanged.</p>
+<h2>Public Beta: offline setup and progress</h2>
+<p>Setup and Portable contain self-contained .NET and Fixed WebView2; Setup additionally contains the complete x64 Evergreen standalone installer. No online bootstrapper is used. A suitable existing Evergreen version is neither reinstalled nor downgraded. If Evergreen is unavailable, the included Fixed renderer is actually started and checked with the local database. A failed startup check is never confirmed as success.</p>
+<p>Setup displays completed phases and the current step. Measurable extraction/copying uses actual file/byte progress; startup checks and dependency installation use an animated waiting indicator without a time estimate. The installation log can be opened in Setup and is retained under the user's SDS Doctor/Installation directory. Check the component, exit code and any restart requirement. The finish page offers launch and desktop-shortcut choices.</p>
+<p>The first normal launch, including Portable, requires explicit acknowledgement of the usage notice. Acknowledgement and notice version are stored locally. A substantially revised notice requires acknowledgement again. This grants no workshop permission. The notice remains readable in Settings.</p>
+<p>Updates preserve settings, adapter configuration, vehicles, recordings, fault history and reset locks outside the program directory. Failed updates restore the previous application where possible; preserve backup directories and logs until resolved. Uninstall offers keep/delete personal data; pending reset locks remain. External recording directories, shared runtimes and drivers are not removed.</p>
+<p>Clean offline Windows 10/11 installation and Portable on clean Windows remain untested, as no test systems are currently available. A COM adapter additionally needs a suitable installed Windows driver. FTDI is not bundled or automatically installed pending package-specific rights/signature review; existing drivers remain untouched.</p>
+<p>The first Public Beta draft uses tag <code>v0.1.23</code> and the GitHub prerelease flag. The stable update channel does not offer it; enable beta/prerelease updates in Settings to receive beta offers. Draft releases are never offered.</p>
+<p>German or English can be selected in the first-launch usage notice. Changing its language clears the checkbox. The acknowledged language is saved for the application; diagnostic/adapter preferences are retained.</p>
+<h3>Application icon</h3>
+<p>The newly approved artwork is used for the application, windows, taskbar and shortcuts. Existing shortcuts targeting the same EXE inherit the icon when program files are replaced. If Windows caches the old icon, recreate the shortcut or unpin and repin the taskbar item. Current screenshots show the actual running SDS Doctor application with synthetic SIMULATION data.</p>
+<p>Current view of the actual running application with the approved icon. Source: synthetic SIMULATION; no physical vehicle test.</p>
+<p><img src="../../wiki/images/en-icon-start.png" alt="SDS Doctor 0.1.23 – EN – SIMULATION"></p>
+<p>The outer white icon corners are transparent, including the antialiased contour without a white fringe. The artwork is preserved. The PNG and all seven 32-bit ICO sizes include true alpha. The version remains 0.1.23.</p>
+<h2>Rename and existing installations</h2>
+<p><a href="EN-Migration.html">Migration from existing KradScan installations</a>. The stable install identity is retained; forced scope changes are refused. User data is not moved. Existing files are copied and SHA256-verified before transition; failures preserve originals and the previous installation. Normal application startup checks the backup too. A machine-wide fresh installer never processes the elevated account's personal profile; user data belongs to each later launching user.</p>
+<p>Per-user uninstall offers explicit personal-data removal while retaining pending reset locks and migration backups. Machine-wide uninstall does not remove personal user profiles.</p>
+<p>Fresh Setup default: <code>C:\Program Files\SDS Doctor</code> (administrator rights). Existing installs keep their scope/directory; Portable requires no elevation.</p>
+</main></html>

@@ -1,0 +1,132 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — DE-Versionshistorie</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Versionshistorie</h1>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Version-history.html">English</a> · <a href="DE-FAQ.html">Zurück: FAQ</a> · <a href="DE-Copyright-und-Lizenzhinweise.html">Weiter: Copyright und Lizenzhinweise</a></p>
+<p>Diese Übersicht beschreibt Benutzerfunktionen. Frühere Versionsangaben beruhen auf der vorhandenen Projektdokumentation; sie sind keine neue Fahrzeugvalidierung der C#-Portierung. SDS Doctor wird kostenlos als Closed-Source-Anwendung bereitgestellt. Version 0.1.21 ist vorerst ein lokaler Entwicklungs- und Abnahmestand, kein veröffentlichter GitHub-Release.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Benutzerrelevante Änderung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1.21 · lokaler Abnahmestand</td>
+<td>Kostenlose Closed-Source-Portierung nach C# mit .NET 10 LTS und WebView2; Windows-x64-Portable und zweisprachiges Setup. DE/EN-Sprachwahl, automatische Live-Abschlusssicherung, Erkennung älterer Aufnahmen und dauerhafte Rückstellsperre. Neu lokal integriert: öffentliche Updateprüfung mit 24-h-Startintervall, manueller Prüfung, optionalen Vorabversionen, SemVer, Original-Releasenotizen, Paketempfehlung und SHA256SUMS-Prüfung. Behoben: Ein während einer mehrseitigen Prüfung geänderter stabiler/Beta-Kanal konnte das Updateangebot verlieren. Die Auswahl erfolgt jetzt mit dem beim Abschluss aktuellen Kanal; beide Wechselrichtungen sind automatisiert geprüft. Keine automatische Installation; weitere Bestätigung und vollständige Diagnosesperren. Der vollständige lokale Softwarelauf sowie HTTP-/SHA256-/DE/EN-GUI-Prüfungen und 32 Setup-Hostprüfungen sind bestanden. Die Updateprüfung nutzt synthetische Angebote/Testdateien; kein real veröffentlichtes Update wurde installiert. Die zweistündige Simulation des korrigierten Updater-Stands ist bestanden, einschließlich Offlinefehlern der Updateprüfung und Sprachwechsel während Diagnose. Die abschließende Releasefreigabe bleibt offen; keine neue Fahrzeugfreigabe oder Veröffentlichung.</td>
+</tr>
+<tr>
+<td>0.1.20</td>
+<td>Eigenständiger Laufzeitkatalog mit allen 84 ECU-Profilen; bisherige technische Zuordnungen und Schreibsperren beibehalten. Synthetische öffentliche Beispieldateien vom privaten Referenzbestand getrennt.</td>
+</tr>
+<tr>
+<td>0.1.19</td>
+<td>Deutsch/English, dauerhafte Sprachwahl, Copyright-/Projektverweis und freiwilliges Teilen von Logs; eng begrenzter experimenteller C90-Löschpfad mit Vorher-Archiv und Nachleseprüfung.</td>
+</tr>
+<tr>
+<td>0.1.18</td>
+<td>Getrennter experimenteller C90-PAIR-Werkstattmodus mit manueller Bestätigung, kurzer Sollzeit, Rückstellversuch, dauerhaftem Journal und Sperre bei unbestätigtem Ausgang.</td>
+</tr>
+<tr>
+<td>0.1.17</td>
+<td>Profilbezogene Freigabeüberwachung und Simulations-Rückstelllogik für Bedingungs-, Daten- und Verbindungsverlust.</td>
+</tr>
+<tr>
+<td>0.1.16</td>
+<td>Stellgliedkatalog und Offline-Simulation mit wählbaren Antwort-/Fehlerszenarien; keine allgemeine reale Stellgliedfreigabe.</td>
+</tr>
+<tr>
+<td>0.1.15</td>
+<td>Wiederverbindung nach unbeabsichtigtem Verlust über denselben gespeicherten Adapter; getrennte Diagnoseabschnitte und erhaltener Fehlerverlauf.</td>
+</tr>
+<tr>
+<td>0.1.14</td>
+<td>Benutzerbezogen gespeicherter letzter erfolgreicher Adapter und abschaltbare automatische Verbindung.</td>
+</tr>
+<tr>
+<td>0.1.13</td>
+<td>ECU-Kontext in Telegrammaufzeichnungen; vorhandene Identitätsantwort beim später gestarteten Mitschnitt erhalten.</td>
+</tr>
+<tr>
+<td>0.1.12</td>
+<td>Getrennte experimentelle C90-DTC-Lesevariante; weitere Versuche bei fehlender/ungültiger Antwort für die Sitzung beenden.</td>
+</tr>
+<tr>
+<td>0.1.11</td>
+<td>Ausgewählte C90-Kernwerte anhand einer Fahrzeug-Leerlaufaufzeichnung: Öltemperatur und Neutralanzeige; Fahrt-/Gangvalidierung offen.</td>
+</tr>
+<tr>
+<td>0.1.10</td>
+<td>Fehlergruppen nach ECU/Sitzung/Code, Statusvarianten und passende Freeze-Frame-Verknüpfungen.</td>
+</tr>
+<tr>
+<td>0.1.9</td>
+<td>Vergleich von bis zu sechs Messwertkurven, echte Minima/Maxima und vergrößerte Einzelansicht.</td>
+</tr>
+<tr>
+<td>0.1.8</td>
+<td>Eigene gespeicherte Aufzeichnungen erneut öffnen; Import von Telegramm-CSV und SDS-Doctor-ZIP; portable Buildvorbereitung der damaligen Python-Version.</td>
+</tr>
+<tr>
+<td>0.1.7</td>
+<td>Manuelle Live-Aufzeichnung fortlaufend auf Festplatte, einschließlich Adapterdialog und fehlgeschlagener Verbindungsversuche.</td>
+</tr>
+<tr>
+<td>0.1.6</td>
+<td>COM-Port-Aktualisierung beim ersten Seitenaufruf korrigiert.</td>
+</tr>
+<tr>
+<td>0.1.5</td>
+<td>Vollständige Windows-COM-Liste und ergänzende Registry-Erkennung ohne ungeprüfte FTDI-Freigabe.</td>
+</tr>
+<tr>
+<td>0.1.4</td>
+<td>Automatische COM-Port-Aktualisierung mit Hotplug und erhaltener gültiger Auswahl.</td>
+</tr>
+<tr>
+<td>0.1.3</td>
+<td>Lesende SDS-Live-Verbindung über KKL und ELM327, explizite Freeze-Abfrage und Adapterprotokoll im Export.</td>
+</tr>
+<tr>
+<td>0.1.2</td>
+<td>Fließender Messwertverlauf in Übersicht und Live-Daten mit gleitendem 350-Datensatzfenster, stabiler Skalierung und animierter Darstellung zwischen Replay-Schritten.</td>
+</tr>
+<tr>
+<td>0.1.1</td>
+<td>SDS-Doctor-Name und vollständige Weboberfläche mit Unterseiten, Filtern und Export.</td>
+</tr>
+<tr>
+<td>0.1.0</td>
+<td>Erste eigenständige Diagnoseanwendung mit Offline-Replay, Profilidentifikation, Messwerten, Fehlern, Freeze-Frames und CSV-Export.</td>
+</tr>
+</tbody>
+</table>
+<p>Änderungen an Bedienung, Profilen, Sicherheitsbedingungen oder Paketanforderungen werden in beiden Wiki-Sprachen gemeinsam mit der Funktion aktualisiert. Eine Änderung der Software erhöht den Prüfstatus eines Fahrzeugs nicht automatisch.</p>
+<h2>Veröffentlichungsmodell</h2>
+<p>Im öffentlichen <a href="https://github.com/Xbrrudi/SDS-Doctor">Projekt SDS Doctor</a> erscheinen ausschließlich ausdrücklich freigegebene fertige Pakete und Benutzerinformationen. Die Entwicklung einschließlich Quellcode, Tests, interner Dokumentation und Buildautomatisierung bleibt privat. GitHub Actions gehören ausschließlich in das private Entwicklungsrepository. Einzelne Veröffentlichungsdateien dürfen nach Tests und gesonderter Freigabe als Release-Entwurf vorbereitet werden; erst die abschließende Benutzerfreigabe erlaubt die Veröffentlichung. Ein bestandener Test oder eine vorbereitete Wiki-Seite löst keine Veröffentlichung aus.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Version-history.html">English</a> · <a href="DE-FAQ.html">Zurück: FAQ</a> · <a href="DE-Copyright-und-Lizenzhinweise.html">Weiter: Copyright und Lizenzhinweise</a></p>
+<h2>0.1.23 – lokaler Abnahmekandidat</h2>
+<p>Ein zentraler Inhalts-Scrollbereich, kompakte Standardansicht, drei sofort wirksame gespeicherte Darstellungsgrößen und responsive Seiten/Dialoge. Vorhandene Diagnosefunktionen, Profile und Sicherheitsfreigaben unverändert. Keine öffentliche Veröffentlichung.</p>
+<h2>0.1.23 – Public Beta (Entwurf / draft), 30.12.2026</h2>
+<ul>
+<li>Kompakt, Normal und Groß sofort unter Einstellungen wählbar. Zentraler Inhalts-Scrollbereich, feststehende Navigation und Statusleisten.</li>
+<li>Zusätzliche ausdrückliche Bestätigung des Werkstatt-Testmodus pro Verbindung. Neustart und Verbindungsunterbrechung widerrufen die Freigabe. Bestehende C90-PAIR-Grenzen, automatische Überwachung und Rückstellsperren bleiben erhalten; keine weiteren realen Aktionen.</li>
+<li>Versionierter Nutzungshinweis beim ersten Start (auch Portable), im Setup und unter Einstellungen. Vollständige deutsche und englische Texte.</li>
+<li>Offline-Installer mit sichtbaren Phasen, echtem Entpack-/Kopierfortschritt, animierten Startprüfungen, zugänglichem Protokoll und Wiederherstellung bei Fehlern. Self-contained .NET, Fixed WebView2 und vollständiger Evergreen-Standalone-Installer enthalten.</li>
+<li>Alle 84 Profile und 398 Stellgliedzuordnungen erhalten. Keine Telemetrie oder automatische Fahrzeugdatenübertragung. Sechs vorbereitete zweisprachige Feedbackvorlagen.</li>
+<li>Saubere Windows-10-/11-Offlineprüfung, praktische Beta-Fahrzeugabnahme und offene Rechtefragen bleiben gesondert zu klären. Nur unveröffentlichter Prerelease-Entwurf; Veröffentlichung erfordert Eigentümerfreigabe.</li>
+</ul>
+<h3>English</h3>
+<ul>
+<li>Immediately switch between Compact, Normal and Large. One content scroller, fixed navigation and status bars.</li>
+<li>Explicit workshop-mode acknowledgement for each connection, revoked after restart or connection loss. Existing C90 PAIR guards, monitoring and reset locks remain; no further physical actuator actions.</li>
+<li>Versioned first-launch usage notice, including Portable, Setup and Settings, in German and English.</li>
+<li>Offline installer with visible phases, measured extraction/copy progress, animated startup checks, accessible logs and recovery after failure. Self-contained .NET, Fixed WebView2 and the complete Evergreen standalone installer included.</li>
+<li>All 84 profiles and 398 actuator mappings retained. No telemetry or automatic vehicle-data upload. Six prepared bilingual feedback templates.</li>
+<li>Clean offline Windows 10/11, practical Beta vehicle acceptance and outstanding rights review remain separate requirements. Unpublished prerelease draft only; publication requires owner approval.</li>
+</ul>
+<h3>Programmsymbol</h3>
+<p>Das neue freigegebene Motiv erscheint als Programm-, Fenster-, Taskleisten- und Verknüpfungssymbol. Bestehende Verknüpfungen auf dieselbe EXE übernehmen das Symbol beim Austausch der Programmdateien. Bei veraltetem Windows-Symbolcache die Verknüpfung neu erstellen bzw. eine alte Taskleistenanheftung lösen und neu anheften. Die aktuellen Screenshots stammen aus der tatsächlich laufenden Anwendung SDS Doctor mit synthetischen SIMULATION-Daten.</p>
+<p>Die äußeren weißen Icon-Ecken sind transparent, einschließlich geglätteter Kontur ohne weißen Rand. Das Motiv bleibt erhalten. PNG und alle sieben 32-Bit-ICO-Größen enthalten echten Alpha. Versionsnummer weiterhin 0.1.23.</p>
+<h2>0.1.23 - Umbenennung zu SDS Doctor</h2>
+<p>Produkt, EXE, Installer, Portable, Updateziel und Dokumentation wurden konsistent umbenannt. Die Versionsnummer bleibt vor der ersten öffentlichen Freigabe gleich. Das abgenommene transparente Motiv bleibt bytegleich erhalten. Vorhandene Installationsidentität, Datenspeicher, Aufzeichnungsformate und Sicherheitsgrenzen bleiben kompatibel; der Übergang erhält eine geprüfte kopierende Sicherung. Alle aktuellen Programmabbildungen wurden mit der umbenannten Anwendung neu aufgenommen. Neu erstellte Offline-Handbücher enthalten den vollständigen Wiki-Inhalt. Praktische Fahrzeug- und saubere Windows-Offline-Abnahme sowie Rechteklärung bleiben offen.</p>
+</main></html>

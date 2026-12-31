@@ -1,0 +1,23 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — DE-Freeze-Frames</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Freeze-Frames</h1>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Freeze-frames.html">English</a> · <a href="DE-Fehlerspeicher.html">Zurück: Fehlerspeicher</a> · <a href="DE-Stellgliedtests.html">Weiter: Stellgliedtests</a></p>
+<h2>Was ein Freeze-Frame ist</h2>
+<p>Ein Freeze-Frame ist ein von der ECU bereitgestellter Snapshot gespeicherter Betriebsbedingungen. Er kann Temperatur, Drehzahl, Druck oder andere profilbezogene Werte im Umfeld einer Fehlererkennung enthalten. Welche Werte vorliegen und wie sie bezeichnet werden, hängt von der exakt erkannten ECU und den verfügbaren Definitionen ab. Die Anzeige rekonstruiert keine fehlenden Messwerte.</p>
+<h2>Abfragen und ansehen</h2>
+<ol>
+<li>Eine passende Live-Verbindung herstellen oder eine Aufzeichnung mit gespeicherten Freeze-Antworten öffnen.</li>
+<li><strong>Freeze-Frames</strong> wählen.</li>
+<li>Bei einer Live-Sitzung mit vorhandener Definition <strong>Freeze-Frames abfragen</strong> wählen. Die Abfrage ist ausdrücklich lesend und löscht keine ECU-Daten.</li>
+<li>Einen Snapshot auswählen. Die Detailansicht zeigt Kennung, Moment, Fehlerzuordnung, Messwerte, Einheiten, Rohwerte und Rohdaten.</li>
+<li>Über die Verknüpfung zum passenden Fehler wechseln oder in der Liste weitere Snapshots ansehen.</li>
+</ol>
+<p>Es werden die zwölf vorhandenen Snapshot-Kennungen abgefragt. Nicht antwortende Kennungen bleiben unbelegt. Ein Profil besitzt nicht automatisch alle Snapshot-Typen. Die Anfrage kann deshalb weniger als zwölf gültige Ergebnisse liefern.</p>
+<h2>Zuordnung richtig verstehen</h2>
+<p>SDS Doctor verknüpft einen Snapshot mit einer Fehlergruppe nur anhand <strong>derselben ECU, desselben Sitzungsabschnitts und eines im Snapshot ausdrücklich gemeldeten gültigen Fehlercodes</strong>. Es wird nicht angenommen, dass ähnliche Messwerte oder benachbarte Datensätze dasselbe Ereignis beschreiben. Ein Snapshot kann bereits vor einer späteren DTC-Abfrage in der Aufzeichnung vorkommen und wird trotzdem anhand dieser Schlüssel zugeordnet.</p>
+<p>Leere oder nicht geklärte Snapshots bleiben in der separaten Ansicht sichtbar. Ohne gültige Fehlerzuordnung erscheinen keine erfundenen Messwertdetails. Wiederholte Snapshots werden als eigene Belege erhalten; die Anzahl ist nicht automatisch die Anzahl physischer Defekte.</p>
+<p>Die Momente wie „Vor Erkennung“, „Bei Erkennung“, „Nach Erkennung“ oder „Fixierung“ stammen aus der Snapshot-Klassifikation. Sie sind keine nachgewiesenen absoluten Uhrzeiten. Auch die Datensatznummer ist kein sekundengenauer Zeitstempel. Einheiten und Umrechnungen sind Profildefinitionen und keine zusätzliche physische Referenzmessung.</p>
+<h2>Sichern und Grenzen</h2>
+<p>Der Diagnoseexport enthält eine Freeze-Übersicht und eine gesonderte Datei für Freeze-Messwerte. Eine aktive Live-Aufzeichnung speichert empfangene Snapshots zusätzlich fortlaufend. Vor dem Löschen des Fehlerspeichers oder dem Wechsel der Sitzung benötigte Daten sichern.</p>
+<p>Die vorhandenen Freeze-Definitionen und Replay-Tests belegen die Softwareauswertung der bereitgestellten Daten. Sie bestätigen nicht die vollständige physische Funktion jedes Profils. Siehe <a href="DE-Unterstuetzte-Motorraeder.html">Unterstützte Motorräder</a>.</p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Freeze-frames.html">English</a> · <a href="DE-Fehlerspeicher.html">Zurück: Fehlerspeicher</a> · <a href="DE-Stellgliedtests.html">Weiter: Stellgliedtests</a></p>
+</main></html>

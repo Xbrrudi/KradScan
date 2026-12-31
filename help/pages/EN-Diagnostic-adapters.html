@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-Diagnostic-adapters</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Diagnostic adapters</h1>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Diagnoseadapter.html">Deutsch</a> · <a href="EN-Supported-motorcycles.html">Previous: Supported motorcycles</a> · <a href="EN-Live-data.html">Next: Live data</a></p>
+<h2>Supported adapter paths</h2>
+<p>SDS Doctor uses serial adapters for Suzuki SDS / K-Line. An OBD connector or an adapter brand name alone does not establish compatibility. These adapter paths do not promise CAN diagnostics or Bluetooth Low Energy devices without a Windows serial port.</p>
+<table>
+<thead>
+<tr>
+<th>Adapter</th>
+<th>Windows connection</th>
+<th>Requirement</th>
+<th>Meaning of an adapter-test success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB-KKL</td>
+<td>USB / virtual COM port</td>
+<td>Confirmed FTDI interface 0403:6001 and correct vehicle cable</td>
+<td>Port opens at 10400 baud, 8N1; no ECU query</td>
+</tr>
+<tr>
+<td>Veepeak / ELM327</td>
+<td>Serial Bluetooth SPP port</td>
+<td>Windows pairing, outgoing COM port and suitable firmware</td>
+<td>ELM identity and supply-voltage response; ECU communication not confirmed</td>
+</tr>
+</tbody>
+</table>
+<p>The reference connection paths were checked with simulated serial responses. KKL signal timing and the concrete ELM device's firmware behaviour, particularly for long responses, still require vehicle validation. The existing C90 idle capture is not universal adapter approval.</p>
+<h2>USB-KKL and FTDI drivers</h2>
+<p>Plug in the adapter and inspect the serial-port section in Windows Device Manager. If no working COM port appears, use the driver intended for that particular FTDI device from a trusted manufacturer source. This wiki includes no driver package and does not direct users to install arbitrary third-party drivers.</p>
+<p><strong>Adapter</strong> lists all detected ports. KKL access requires a confirmed FTDI interface; a registry-only port is not automatically treated as FTDI. If exactly one suitable FTDI port is available, it may be preselected. Existing valid selections are retained.</p>
+<h2>Veepeak / ELM327</h2>
+<p>Pair the device in Windows and identify the <strong>outgoing</strong> serial Bluetooth port. A separate incoming port may also appear but may not lead to the adapter. Supported PC-side baud rates are 9600, 38400 and 115200; these are distinct from the vehicle's K-Line baud rate. Consult the adapter documentation if uncertain.</p>
+<p><strong>Test adapter</strong> must receive an ELM identity. Success alone proves neither vehicle wiring nor an SDS ECU connection. If the application reports a missing ELM prompt, it sends no further commands into that uncertain communication state. End the connection normally and investigate the cause.</p>
+<h2>Hotplug and automatic connection</h2>
+<p>The Adapter page refreshes its port list roughly once per second. Plugging in or removing a device updates the selection and does not by itself open a port. Enabled connection automation may separately attempt to use the last adapter that successfully reached an ECU.</p>
+<p>The application saves adapter type, port, baud rate and available hardware identity only after successful ECU identification. Following a loss, a failed attempt is followed by a five-second wait, then another attempt on that saved port only. Changed hardware identities are not silently accepted. <strong>Disconnect</strong>, disabling automation, testing an adapter or switching to playback cancels reconnection. Reconnecting never restarts an actuator test.</p>
+<h2>Drivers during setup, updating and removal</h2>
+<p>The optional FTDI step in the Windows installer provides only a manufacturer information/download link. It neither installs nor overwrites drivers. If a driver is missing, use Windows Update or the <a href="https://ftdichip.com/drivers/vcp-drivers/">official FTDI VCP page</a> for the actual device. This wiki claims no blanket right to redistribute FTDI packages. Setup must not deliberately downgrade an existing newer suitable driver or disable Windows driver/signature verification.</p>
+<p>Do not remove a working shared driver merely because SDS Doctor is updated or uninstalled; other applications and devices may rely on it. After changing a driver, recheck the COM port and hardware identity. Old connection settings alone do not prove that the same adapter is available.</p>
+<h2>Screenshot</h2>
+<p><img src="../../wiki/images/en-adapter.png" alt="Adapter page"></p>
+<p><em>Adapter page of the running C# application SDS Doctor 0.1.23, English: WebView2 CapturePreview from the production WinForms MainWindow using Fixed WebView2 159.0.4402.78. The session context comes from “SIMULATION - GSX-R750 K9 - APS Fehler.SDS”. The view does not establish physical adapter or vehicle validation.</em></p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="DE-Diagnoseadapter.html">Deutsch</a> · <a href="EN-Supported-motorcycles.html">Previous: Supported motorcycles</a> · <a href="EN-Live-data.html">Next: Live data</a></p>
+</main></html>

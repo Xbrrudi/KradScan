@@ -1,0 +1,47 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — DE-Diagnoseadapter</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>Diagnoseadapter</h1>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Diagnostic-adapters.html">English</a> · <a href="DE-Unterstuetzte-Motorraeder.html">Zurück: Unterstützte Motorräder</a> · <a href="DE-Live-Daten.html">Weiter: Live-Daten</a></p>
+<h2>Unterstützte Adapterwege</h2>
+<p>SDS Doctor verwendet serielle Adapter für Suzuki SDS / K-Line. Ein OBD-Stecker oder der Markenname eines Adapters allein belegt keine Kompatibilität. CAN-Diagnose und reine Bluetooth-LE-Geräte ohne seriellen Windows-Port werden von diesen Adapterwegen nicht zugesagt.</p>
+<table>
+<thead>
+<tr>
+<th>Adapter</th>
+<th>Windows-Anbindung</th>
+<th>Voraussetzung</th>
+<th>Aussage des Adaptertests</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>USB-KKL</td>
+<td>USB / virtueller COM-Port</td>
+<td>Bestätigtes FTDI-Interface 0403:6001, passendes Fahrzeugkabel</td>
+<td>Öffnen des Ports mit 10400 Baud, 8N1; keine ECU-Abfrage</td>
+</tr>
+<tr>
+<td>Veepeak / ELM327</td>
+<td>Serieller Bluetooth-SPP-Port</td>
+<td>Kopplung in Windows, ausgehender COM-Port und passende Firmware</td>
+<td>ELM-Kennung und Versorgungsspannungsantwort; keine ECU-Verbindung bestätigt</td>
+</tr>
+</tbody>
+</table>
+<p>Der in der Referenz implementierte Verbindungsweg wurde mit simulierten seriellen Antworten geprüft. KKL-Signaltiming und Firmwareverhalten des konkreten ELM-Geräts, besonders bei langen Antworten, müssen am Fahrzeug validiert werden. Die vorhandene C90-Leerlaufaufzeichnung ist keine allgemeine Adapterfreigabe.</p>
+<h2>USB-KKL und FTDI-Treiber</h2>
+<p>Adapter anstecken und im Windows-Geräte-Manager unter den seriellen Anschlüssen nachsehen. Wenn kein funktionsfähiger COM-Port erscheint, den für das konkrete FTDI-Gerät vorgesehenen Treiber aus einer vertrauenswürdigen Herstellerquelle verwenden. Diese Wiki enthält kein Treiberpaket und fordert keine Installation beliebiger Fremdtreiber.</p>
+<p><strong>Adapter</strong> zeigt sämtliche erkannten Ports. Nur ein bestätigtes FTDI-Interface erhält die KKL-Freigabe; ein nur über die Registry sichtbarer Anschluss wird nicht automatisch als FTDI behandelt. Bei genau einem geeigneten FTDI-Port kann dieser vorausgewählt werden. Bestehende gültige Auswahlen bleiben erhalten.</p>
+<h2>Veepeak / ELM327</h2>
+<p>Gerät in Windows koppeln und den <strong>ausgehenden</strong> seriellen Bluetooth-Port bestimmen. Ein zusätzlicher eingehender Port kann ebenfalls sichtbar sein, muss aber nicht zum Adapter führen. Unterstützte PC-seitige Baudraten sind 9600, 38400 und 115200; sie sind nicht mit der K-Line-Fahrzeugbaudrate gleichzusetzen. Bei Unsicherheit die Adapterunterlagen prüfen.</p>
+<p><strong>Adapter testen</strong> muss die ELM-Kennung erhalten. Der Test allein beweist weder funktionierende Fahrzeugverkabelung noch eine SDS-Verbindung. Meldet die Anwendung eine fehlende ELM-Eingabeaufforderung, werden keine weiteren Befehle in die unklare Kommunikationslage gestellt. Verbindung geordnet beenden und Ursache klären.</p>
+<h2>Portwechsel und Automatik</h2>
+<p>Die Liste wird auf der Adapterseite etwa jede Sekunde aktualisiert. Einstecken oder Ausstecken aktualisiert die Auswahl und öffnet allein keinen Port. Eine aktivierte Verbindungsautomatik kann hingegen den zuletzt erfolgreich mit der ECU verwendeten Adapter erneut ansprechen.</p>
+<p>Die Automatik speichert Adaptertyp, Port, Baudrate und verfügbare Hardwarekennung erst nach erfolgreicher ECU-Erkennung. Bei einem Verlust wird nach einem fehlgeschlagenen Versuch fünf Sekunden gewartet und nur dieser gespeicherte Anschluss erneut versucht. Geänderte Hardwarekennungen werden nicht stillschweigend übernommen. <strong>Trennen</strong>, Ausschalten der Automatik, Adaptertest oder Wechsel zur Wiedergabe beenden den Wiederverbindungszyklus. Ein Stellgliedtest wird durch Wiederverbindung niemals erneut gestartet.</p>
+<h2>Treiber bei Setup, Update und Deinstallation</h2>
+<p>Der optionale FTDI-Schritt im Windows-Setup bietet nur einen Hersteller-Informations-/Downloadlink. Er installiert und überschreibt keine Treiber. Falls ein Treiber fehlt, zuerst Windows Update bzw. die <a href="https://ftdichip.com/drivers/vcp-drivers/">offizielle FTDI-VCP-Seite</a> für das tatsächliche Gerät verwenden. Keine pauschale Weitergabeberechtigung für FTDI-Pakete wird behauptet. Ein Setup darf einen vorhandenen neueren passenden Treiber nicht absichtlich zurückstufen und darf Windows-Signatur-/Treiberprüfungen nicht abschalten.</p>
+<p>Beim Aktualisieren oder Entfernen von SDS Doctor einen funktionierenden gemeinsam verwendeten Treiber nicht ohne eigenen Grund entfernen. Das könnte andere Programme und Geräte betreffen. Nach einem Treiberwechsel COM-Port und Hardwarekennung erneut prüfen; alte Verbindungsdaten allein beweisen nicht, dass derselbe Adapter verfügbar ist.</p>
+<h2>Screenshot</h2>
+<p><img src="../../wiki/images/de-adapter.png" alt="Adapterseite"></p>
+<p><em>Adapterseite der tatsächlich laufenden C#-Anwendung SDS Doctor 0.1.23, Deutsch: WebView2-CapturePreview aus dem Produktions-MainWindow mit WinForms und Fixed WebView2 159.0.4402.78. Der Sitzungskontext stammt aus „SIMULATION - GSX-R750 K9 - APS Fehler.SDS“. Die Ansicht bestätigt keine physische Adapter- oder Fahrzeugvalidierung.</em></p>
+<hr>
+<p><a href="Home.html">Wiki</a> · <a href="EN-Diagnostic-adapters.html">English</a> · <a href="DE-Unterstuetzte-Motorraeder.html">Zurück: Unterstützte Motorräder</a> · <a href="DE-Live-Daten.html">Weiter: Live-Daten</a></p>
+</main></html>
