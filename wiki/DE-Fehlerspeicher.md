@@ -41,3 +41,7 @@ Vor dem Löschen Diagnose sichern und Reparatur-/Werkstattvorgaben beachten. Ein
 
 ## Entwicklungsstand 0.1.23 (noch nicht abgenommen)
 Identische Fehler werden über erneute Verbindungen hinweg nach ECU, Code und Beschreibungsvariante zusammengefasst. Die ursprünglichen Sitzungsgruppen, Statusbytes und Freeze-Frame-Verknüpfungen bleiben erhalten. Häufigkeit bezeichnet die Anzahl der Abfragen mit diesem Fehler. Ein nicht mehr gemeldeter Fehler bleibt in der Historie sichtbar. Der neue Klartextkatalog erweitert die Anzeige; allgemeine Suzuki-C-Code-Kandidaten gelten nicht als fahrzeugspezifisch bestätigt. Ein Fehlercode beweist keinen defekten Bauteil.
+
+## Zuordnung von P0130 und P0135
+
+DTC-Korrektur vom 31.12.2026: Die unbelegte Kandidatenzuordnung P0135 → C45 wurde entfernt. P0135 → C44 sowie die modellabhängigen Kandidaten P0130 → C44/C45 bleiben erhalten. P0135 bezeichnet den Heizkreis der Lambdasonde Bank 1, Sensor 1; P0130 den zugehörigen Sensorkreis. Allgemeine C-Code-Kandidaten ersetzen keine Bestätigung für die konkrete ECU.

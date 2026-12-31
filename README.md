@@ -23,6 +23,8 @@ Die kompilierte Anwendung ist kostenlos und Closed Source: keine Registrierung, 
 - Aufzeichnungsvergleich, lokale Diagnoseberichte, PDF-Ausgabe, Druck und Sicherung/Wiederherstellung.
 - Sofortige deutsche/englische Sprachwahl, lokale Einstellungen und optionale automatische tägliche bzw. manuelle Updateprüfung.
 
+DTC-Korrektur vom 31.12.2026: Die unbelegte Kandidatenzuordnung P0135 → C45 wurde entfernt. P0135 → C44 sowie die modellabhängigen Kandidaten P0130 → C44/C45 bleiben erhalten. P0135 bezeichnet den Heizkreis der Lambdasonde Bank 1, Sensor 1; P0130 den zugehörigen Sensorkreis. Allgemeine C-Code-Kandidaten ersetzen keine Bestätigung für die konkrete ECU.
+
 ### Installation, Daten und Updates
 
 Windows 10 22H2 x64 oder Windows 11 x64. `SDS-Doctor-0.1.23-Setup-win-x64.exe` ist der vollständige Offline-Installer. Neuinstallationen verwenden standardmäßig `C:\Program Files\SDS Doctor`; dafür sind Administratorrechte erforderlich. Eine bestehende Installation wird mit derselben Installationsidentität, demselben Installationsbereich und grundsätzlich demselben Verzeichnis aktualisiert. Eine ausdrücklich gewählte Installation nur für den aktuellen Benutzer ist möglich.
@@ -59,6 +61,8 @@ The compiled application is free of charge and closed source: no registration, n
 - Vehicle management/history, manual and triggered automatic recording, export and playback of existing recordings.
 - Recording comparison, local diagnostic reports, PDF/printing, backup and restore.
 - Immediate German/English switching, persistent preferences and optional daily/manual update checks.
+
+DTC correction, 31 December 2026: the unsupported P0135 → C45 candidate mapping was removed. P0135 → C44 and the model-dependent P0130 → C44/C45 candidates are retained. P0135 identifies the oxygen sensor heater circuit, bank 1 sensor 1; P0130 identifies the corresponding sensor circuit. Generic C-code candidates do not replace confirmation for the specific ECU.
 
 ### Installation, preserved data and updates
 

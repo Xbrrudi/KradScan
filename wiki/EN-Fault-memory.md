@@ -41,3 +41,7 @@ Archive the diagnosis first and follow repair/workshop requirements. Do not bypa
 
 ## Development status 0.1.23 (not yet accepted)
 Identical faults are grouped across reconnections by ECU, code and description variant. Original session groups, status bytes and freeze-frame associations remain available. Counts represent queries reporting the fault. A fault that is no longer reported remains in history. The new plain-text catalogue improves descriptions; generic Suzuki C-code candidates are not vehicle-specific confirmations. A fault code alone does not prove component failure.
+
+## P0130 and P0135 mappings
+
+DTC correction, 31 December 2026: the unsupported P0135 → C45 candidate mapping was removed. P0135 → C44 and the model-dependent P0130 → C44/C45 candidates are retained. P0135 identifies the oxygen sensor heater circuit, bank 1 sensor 1; P0130 identifies the corresponding sensor circuit. Generic C-code candidates do not replace confirmation for the specific ECU.

@@ -66,3 +66,7 @@ The outer white icon corners are transparent, including the antialiased contour 
 ## 0.1.23 - Renamed to SDS Doctor
 
 Product, EXE, installer, Portable, update destination and documentation have been consistently renamed. The version remains unchanged before the first public approval. The approved transparent artwork is byte-identical. Install identity, user-data locations, recording formats and safety limits remain compatible; transition creates a verified copy-only backup. All current application images were captured again from the renamed application. New offline manuals contain the complete Wiki content. Physical vehicle and clean Windows offline acceptance and unresolved rights remain open.
+
+## 0.1.23 – DTC correction (31.12.2026)
+
+DTC correction, 31 December 2026: the unsupported P0135 → C45 candidate mapping was removed. P0135 → C44 and the model-dependent P0130 → C44/C45 candidates are retained. P0135 identifies the oxygen sensor heater circuit, bank 1 sensor 1; P0130 identifies the corresponding sensor circuit. Generic C-code candidates do not replace confirmation for the specific ECU.

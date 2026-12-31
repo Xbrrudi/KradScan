@@ -105,3 +105,7 @@ Settings → Workshop test mode → Enable workshop test mode. Read the warning 
 Actuator tests remains visible offline. Simulation is independent of workshop mode. This mode grants no additional physical commands: only the existing C90 PAIR profile for exact ECU 32920-10F1 remains eligible, together with fresh live safety data, a stationary motorcycle, engine off, neutral, the time limit and automatic monitoring. All 398 mappings remain; other actions are simulation.
 
 The owner reports a physical PAIR test on his 2007 Suzuki Intruder C90: audible valve operation and captured response telegrams. This is owner-reported evidence, not independent repeat vehicle validation of this Beta. A positive ACK is not independently verified mechanical reset. Unconfirmed reset is logged persistently and blocks further physical tests after restart and reconnection. Do not remove lock files to bypass this protection.
+
+### Why is P0135 not mapped to C45?
+
+There is no supporting evidence for that mapping, so the C45 candidate was removed from P0135. P0135 (oxygen sensor heater) retains C44. P0130 (oxygen sensor circuit) retains the model-dependent C44/C45 candidates. The specific ECU remains decisive; candidates are not blanket vehicle confirmations.

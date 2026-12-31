@@ -105,3 +105,7 @@ Einstellungen → Werkstatt-Testmodus → Werkstatt-Testmodus aktivieren. Den Wa
 „Stellgliedtests“ bleibt auch ohne Verbindung sichtbar. Die Simulation ist unabhängig vom Werkstattmodus verfügbar. Der Modus erweitert keine realen Befehlsfreigaben: Nur das vorhandene C90-PAIR-Profil zur exakten ECU 32920-10F1 kommt weiterhin infrage, zusätzlich zu frischen Live-Freigabedaten, stehendem Fahrzeug, Motor aus, Leerlauf, Zeitlimit und automatischer Überwachung. Alle 398 Zuordnungen bleiben erhalten; weitere Aktionen sind Simulation.
 
 Der Eigentümer berichtet einen praktischen PAIR-Test an seiner Suzuki Intruder C90, Baujahr 2007: Ventilbetätigung hörbar, Antworttelegramme aufgezeichnet. Dies ist ein Besitzerbericht, keine unabhängige erneute Fahrzeugvalidierung dieser Beta. Ein positiver ACK belegt keine unabhängig mechanisch geprüfte Rückstellung. Unbestätigte Rückstellung bleibt dauerhaft protokolliert und sperrt weitere reale Tests auch nach Neustart und Wiederverbindung. Sperrdateien nicht zur Umgehung entfernen.
+
+### Warum wird P0135 nicht C45 zugeordnet?
+
+Für diese Zuordnung fehlt ein Beleg; der C45-Kandidat von P0135 wurde deshalb entfernt. P0135 (Lambdasondenheizung) behält C44. P0130 (Lambdasonden-Sensorkreis) behält die modellabhängigen Kandidaten C44/C45. Maßgeblich bleibt die konkrete ECU; Kandidaten sind keine pauschale Fahrzeugbestätigung.

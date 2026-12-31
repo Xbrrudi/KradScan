@@ -75,3 +75,7 @@ Die äußeren weißen Icon-Ecken sind transparent, einschließlich geglätteter 
 ## 0.1.23 - Umbenennung zu SDS Doctor
 
 Produkt, EXE, Installer, Portable, Updateziel und Dokumentation wurden konsistent umbenannt. Die Versionsnummer bleibt vor der ersten öffentlichen Freigabe gleich. Das abgenommene transparente Motiv bleibt bytegleich erhalten. Vorhandene Installationsidentität, Datenspeicher, Aufzeichnungsformate und Sicherheitsgrenzen bleiben kompatibel; der Übergang erhält eine geprüfte kopierende Sicherung. Alle aktuellen Programmabbildungen wurden mit der umbenannten Anwendung neu aufgenommen. Neu erstellte Offline-Handbücher enthalten den vollständigen Wiki-Inhalt. Praktische Fahrzeug- und saubere Windows-Offline-Abnahme sowie Rechteklärung bleiben offen.
+
+## 0.1.23 – DTC Korrektur (31.12.2026)
+
+DTC-Korrektur vom 31.12.2026: Die unbelegte Kandidatenzuordnung P0135 → C45 wurde entfernt. P0135 → C44 sowie die modellabhängigen Kandidaten P0130 → C44/C45 bleiben erhalten. P0135 bezeichnet den Heizkreis der Lambdasonde Bank 1, Sensor 1; P0130 den zugehörigen Sensorkreis. Allgemeine C-Code-Kandidaten ersetzen keine Bestätigung für die konkrete ECU.
