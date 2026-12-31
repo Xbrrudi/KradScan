@@ -19,14 +19,14 @@ This overview describes user-facing changes. Earlier entries come from existing 
 | 0.1.11 | Selected C90 core readings based on a real idle capture: oil temperature and neutral; road/gear validation outstanding. |
 | 0.1.10 | Fault groups by ECU/session/code, status variants and matching freeze-frame links. |
 | 0.1.9 | Comparison of up to six measurement charts, observed minima/maxima and enlarged single-chart view. |
-| 0.1.8 | Reopen saved personal captures; frame CSV and SDS Doctor ZIP import; portable build preparation for the then-current Python application. |
+| 0.1.8 | Reopen saved personal captures; frame CSV and legacy KradScan ZIP import; portable build preparation for the then-current Python application. |
 | 0.1.7 | Incremental manual live recording to disk, including adapter dialogue and failed connection attempts. |
 | 0.1.6 | Fixed COM-port refresh on initial page opening. |
 | 0.1.5 | Complete Windows COM list and registry fallback without unverified FTDI permission. |
 | 0.1.4 | Automatic hotplug-aware port refresh with valid selections retained. |
 | 0.1.3 | Read-only SDS live communication through KKL and ELM327, explicit freeze-frame requests and exported adapter log. |
 | 0.1.2 | Continuous measurement trends in Overview and Live data, with a moving 350-record window, stable scaling and animation between playback steps. |
-| 0.1.1 | SDS Doctor name and full web interface with subpages, filters and export. |
+| 0.1.1 | Former KradScan name and full web interface with subpages, filters and export. |
 | 0.1.0 | First standalone diagnostic application with offline playback, profile identification, measurements, faults, freeze frames and CSV export. |
 
 Changes to operation, profiles, safety conditions or package requirements are documented in both wiki languages alongside the functional change. A software change does not automatically raise a motorcycle's validation status.

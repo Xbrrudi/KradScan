@@ -49,3 +49,7 @@ The user is responsible for using the software properly and observing the necess
 Liability claims that cannot be excluded by law remain unaffected.
 
 This usage notice has not yet been reviewed by a lawyer.
+
+## Font in the offline manuals
+
+The complete PDF user manuals embed subsets of the Bitstream Vera font. The unchanged licence text is included as `help/Bitstream-Vera-License.txt` and additionally as `licenses/Bitstream-Vera-License.txt` in the application package. ReportLab and markdown-it-py are documentation-generation tools only, not application runtime dependencies. Diagnostic reports generated inside the application continue to use the WebView2 print engine.

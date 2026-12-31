@@ -49,3 +49,7 @@ Der Anwender ist für die sachgemäße Verwendung der Software und die Einhaltun
 Gesetzlich zwingende Haftungsansprüche bleiben unberührt.
 
 Dieser Nutzungshinweis wurde noch nicht anwaltlich geprüft.
+
+## Schrift in den Offline-Handbüchern
+
+Die vollständigen PDF-Benutzerhandbücher enthalten eingebettete Teilmengen der Bitstream-Vera-Schrift. Der unveränderte Lizenztext liegt in `help/Bitstream-Vera-License.txt` und im Anwendungspaket zusätzlich unter `licenses/Bitstream-Vera-License.txt`. ReportLab und markdown-it-py dienen nur der Dokumentationserstellung und sind keine Laufzeitabhängigkeiten der Anwendung. Die innerhalb der Anwendung erstellten Diagnoseberichte verwenden weiterhin die WebView2-Druckengine.
