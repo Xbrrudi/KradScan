@@ -1,5 +1,13 @@
 # Version history
 
+**SDS Doctor 0.1.23 – public Beta.** Free compiled Windows application; application source stays private. [Release and checksums](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Connect using a suitable **USB-KKL interface** or **Bluetooth through suitable ELM327/Veepeak adapters providing a Windows serial SPP/COM port**. This does not promise support for BLE-only devices without a serial port.
+
+The catalog contains **84 ECU profiles**, not 84 physically tested motorcycles. Additional Windows 10/11 systems and motorcycles are part of public Beta testing. Automated checks, recordings, owner reports and untested definitions remain distinguished. No additional physical actuator permissions.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Manual DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+---
+
 [Wiki](Home.md) · [Deutsch](DE-Versionshistorie.md) · [Previous: FAQ](EN-FAQ.md) · [Next: Copyright and licensing](EN-Copyright-and-licensing.md)
 
 This overview describes user-facing changes. Earlier entries come from existing project documentation; they are not new vehicle validation of the C# port. SDS Doctor is distributed free of charge as a closed-source application. Version 0.1.21 is initially a local development and acceptance build, not a published GitHub release.
@@ -65,8 +73,12 @@ The outer white icon corners are transparent, including the antialiased contour 
 
 ## 0.1.23 - Renamed to SDS Doctor
 
-Product, EXE, installer, Portable, update destination and documentation have been consistently renamed. The version remains unchanged before the first public approval. The approved transparent artwork is byte-identical. Install identity, user-data locations, recording formats and safety limits remain compatible; transition creates a verified copy-only backup. All current application images were captured again from the renamed application. New offline manuals contain the complete Wiki content. Physical vehicle and clean Windows offline acceptance and unresolved rights remain open.
+Product, EXE, installer, Portable, update destination and documentation have been consistently renamed. The version remains unchanged before the first public approval. The approved transparent artwork is byte-identical. Install identity, user-data locations, recording formats and safety limits remain compatible; transition creates a verified copy-only backup. All current application images were captured again from the renamed application. New offline manuals contain the complete Wiki content. Physical vehicle and clean Windows offline acceptance remain technical tasks. The completed 31 December 2026 rights/licence assessment is documented below.
 
 ## 0.1.23 – DTC correction (31.12.2026)
 
 DTC correction, 31 December 2026: the unsupported P0135 → C45 candidate mapping was removed. P0135 → C44 and the model-dependent P0130 → C44/C45 candidates are retained. P0135 identifies the oxygen sensor heater circuit, bank 1 sensor 1; P0130 identifies the corresponding sensor circuit. Generic C-code candidates do not replace confirmation for the specific ECU.
+
+## 0.1.23 – Rights review completed (31.12.2026)
+
+The rights and licence review dated 31 December 2026 considers publication of the reviewed technical profile/DTC data and listed components with the added licence material reasonable. Inno Setup 6.7.4 permits commercial use. Microsoft WebView2 terms and SmartScreen/privacy disclosures are included in the package and consent; complete Inno-adapted is7z sources accompany the distribution. Name searches found no identical SDS Doctor result; earlier SDS marks create residual trademark risk. No worldwide trademark clearance or binding legal guarantee is claimed.

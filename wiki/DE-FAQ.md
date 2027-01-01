@@ -1,5 +1,13 @@
 # FAQ
 
+**SDS Doctor 0.1.23 – öffentliche Beta.** Kostenlose kompilierte Windows-Anwendung; Quellcode privat. [Release und Prüfsummen](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Verbindung über geeignetes **USB-KKL-Interface** oder **Bluetooth über geeignete ELM327-/Veepeak-Adapter mit seriellem Windows-SPP/COM-Port**. Reine BLE-Geräte ohne seriellen Port sind damit nicht zugesagt.
+
+Der Katalog enthält **84 ECU-Profile**, keine 84 praktisch geprüften Motorräder. Weitere Windows-10/11-Systeme und Motorräder werden während der öffentlichen Beta geprüft. Automatisierte Tests, Aufzeichnungen, Besitzerberichte und noch ungeprüfte Profile bleiben getrennt. Keine neuen realen Stellgliedfreigaben.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Handbuch DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+---
+
 [Wiki](Home.md) · [English](EN-FAQ.md) · [Zurück: Projekt unterstützen](DE-Projekt-unterstuetzen.md) · [Weiter: Versionshistorie](DE-Versionshistorie.md)
 
 ### Benötige ich Python oder .NET auf dem Diagnose-Laptop?
@@ -89,7 +97,7 @@ Nur wenn die vollständige Navigation nicht in die verbleibende Höhe passt, lä
 
 ### Darstellungsgrößen im Vergleich
 
-Echte Aufnahmen der laufenden Version 0.1.23, 1366 × 768. Datenquelle: synthetische SIMULATION-Aufzeichnung, kein angeschlossenes Fahrzeug.
+Echte Aufnahmen der laufenden Version 0.1.23. WebView2-Bildausschnitt: 1264 × 821 Pixel. Quelle: synthetischer Offline-Prüfstand, kein angeschlossenes Fahrzeug.
 
 ![Kompakt](images/de-appearance-compact.png)
 
@@ -109,3 +117,7 @@ Der Eigentümer berichtet einen praktischen PAIR-Test an seiner Suzuki Intruder 
 ### Warum wird P0135 nicht C45 zugeordnet?
 
 Für diese Zuordnung fehlt ein Beleg; der C45-Kandidat von P0135 wurde deshalb entfernt. P0135 (Lambdasondenheizung) behält C44. P0130 (Lambdasonden-Sensorkreis) behält die modellabhängigen Kandidaten C44/C45. Maßgeblich bleibt die konkrete ECU; Kandidaten sind keine pauschale Fahrzeugbestätigung.
+
+### Warum muss ich nach dem Update erneut zustimmen?
+
+Die Komponentenbedingungen und Microsoft-SmartScreen-Hinweise wurden vervollständigt. Die Bestätigung einer älteren Fassung gilt dafür nicht automatisch. Die Zustimmung ist von der Werkstattfreigabe getrennt. Siehe [Lizenzhinweise](DE-Copyright-und-Lizenzhinweise.md).

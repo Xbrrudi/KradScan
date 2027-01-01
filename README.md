@@ -1,8 +1,22 @@
 # SDS Doctor 0.1.23 - Public Beta
 
+**SDS Doctor 0.1.23 – öffentliche Beta.** Kostenlose kompilierte Windows-Anwendung; Quellcode privat. [Release und Prüfsummen](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Verbindung über geeignetes **USB-KKL-Interface** oder **Bluetooth über geeignete ELM327-/Veepeak-Adapter mit seriellem Windows-SPP/COM-Port**. Reine BLE-Geräte ohne seriellen Port sind damit nicht zugesagt.
+
+Der Katalog enthält **84 ECU-Profile**, keine 84 praktisch geprüften Motorräder. Weitere Windows-10/11-Systeme und Motorräder werden während der öffentlichen Beta geprüft. Automatisierte Tests, Aufzeichnungen, Besitzerberichte und noch ungeprüfte Profile bleiben getrennt. Keine neuen realen Stellgliedfreigaben.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Handbuch DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+**SDS Doctor 0.1.23 – public Beta.** Free compiled Windows application; application source stays private. [Release and checksums](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Connect using a suitable **USB-KKL interface** or **Bluetooth through suitable ELM327/Veepeak adapters providing a Windows serial SPP/COM port**. This does not promise support for BLE-only devices without a serial port.
+
+The catalog contains **84 ECU profiles**, not 84 physically tested motorcycles. Additional Windows 10/11 systems and motorcycles are part of public Beta testing. Automated checks, recordings, owner reports and untested definitions remain distinguished. No additional physical actuator permissions.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Manual DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+---
+
 **Diagnosesoftware für Suzuki-Motorräder · Suzuki Motorcycle Diagnostics**
 
-Kostenlose, unabhängig entwickelte Windows-Diagnosesoftware mit Schwerpunkt Suzuki SDS/K-Line. Früherer Entwicklungsname: KradScan. Kein offizielles oder von Suzuki autorisiertes Produkt. **Die Public Beta ist vorbereitet, aber noch nicht öffentlich freigegeben.** Fertige Pakete erscheinen erst nach abschließender Abnahme in den [offiziellen Releases](https://github.com/Xbrrudi/SDS-Doctor/releases).
+Kostenlose, unabhängig entwickelte Windows-Diagnosesoftware mit Schwerpunkt Suzuki SDS/K-Line. Früherer Entwicklungsname: KradScan. Kein offizielles oder von Suzuki autorisiertes Produkt. **SDS Doctor 0.1.23 wird als öffentliche Beta bereitgestellt.** Downloads in den [offiziellen Releases](https://github.com/Xbrrudi/SDS-Doctor/releases).
 
 ## Deutsch
 
@@ -39,7 +53,7 @@ Updates verwenden ausschließlich tatsächlich veröffentlichte Releases aus `Xb
 
 84 Profildefinitionen sind keine Bestätigung von 84 praktisch geprüften Motorrädern. Die [Fahrzeugliste](https://github.com/Xbrrudi/SDS-Doctor/wiki/DE-Unterstuetzte-Motorraeder) unterscheidet automatisierte Tests, Aufzeichnungen, Besitzerberichte und noch ungeprüfte Profile. Historische C90-Aufzeichnungen und der Besitzerbericht zum PAIR-Test sind kein neuer unabhängiger Fahrzeugtest dieser Beta. Saubere Windows-10-/11-Offline-Systeme und neue praktische Fahrzeug-/Adapterabnahmen bleiben offen. Simulation ist keine Fahrzeugvalidierung.
 
-Nutzungshinweise beim ersten normalen Start und im Setup lesen. Herstelleranweisungen und fachgerechte Diagnose bleiben maßgeblich; Stellgliedtests nie während der Fahrt. Rückstellfehler und persistente Sperren beachten. Die Software ist nicht als fehlerfrei oder universell fahrzeugkompatibel abgenommen. Der Nutzungshinweis wurde nicht anwaltlich geprüft. Die internationale markenrechtliche Freigabe und bestehende Rechtefragen an Profildaten/Fremdbestandteilen bleiben offen; es wird keine vollständige Rechtefreigabe behauptet.
+Nutzungshinweise beim ersten normalen Start und im Setup lesen. Herstelleranweisungen und fachgerechte Diagnose bleiben maßgeblich; Stellgliedtests nie während der Fahrt. Rückstellfehler und persistente Sperren beachten. Die Software ist nicht als fehlerfrei oder universell fahrzeugkompatibel abgenommen. Der Nutzungshinweis wurde nicht anwaltlich geprüft. Die Rechte- und Lizenzprüfung vom 31.12.2026 bewertet die Veröffentlichung des geprüften technischen Profil-/DTC-Bestands und der benannten Komponenten mit den ergänzten Lizenzunterlagen als vertretbar. Inno Setup 6.7.4 erlaubt auch kommerzielle Nutzung. Microsoft-WebView2-Bedingungen und SmartScreen-/Datenschutzhinweise sind im Paket und in der Zustimmung enthalten; die vollständigen Inno-angepassten is7z-Quellen werden mitgeliefert. Die Namenssuche ergab keinen identischen Treffer für SDS Doctor; ältere SDS-Marken begründen ein verbleibendes Kennzeichenrisiko. Es wird keine weltweite Markenfreiheit oder anwaltliche Garantie behauptet.
 
 [Deutsche Wiki](https://github.com/Xbrrudi/SDS-Doctor/wiki/DE-Startseite) · [Installation](https://github.com/Xbrrudi/SDS-Doctor/wiki/DE-Installation) · [Fehlerbehebung](https://github.com/Xbrrudi/SDS-Doctor/wiki/DE-Fehlerbehebung). Die vollständige zweisprachige Wiki und PDF-Handbücher liegen auch offline im Paket. Drittanbieterhinweise: `THIRD-PARTY-NOTICES.md` und `licenses/`.
 
@@ -78,7 +92,7 @@ Updates exclusively use published releases from `Xbrrudi/SDS-Doctor`, verify SHA
 
 84 profile definitions do not mean 84 physically validated motorcycles. The [vehicle list](https://github.com/Xbrrudi/SDS-Doctor/wiki/EN-Supported-motorcycles) distinguishes automated tests, recordings, owner reports and untested profiles. Historic C90 captures and the owner's PAIR report are not new independent physical validation of this Beta. Clean Windows 10/11 offline acceptance and new vehicle/adapter tests remain open. Simulation is not physical validation.
 
-Read the usage notice on first normal startup and in Setup. Manufacturer instructions and professional diagnostics remain essential; never perform actuator tests while riding. Observe reset failures and persistent interlocks. Error-free operation or universal vehicle compatibility is not claimed. The usage notice has not received legal review. International trademark clearance and existing rights questions concerning profile data/third-party components remain open; no blanket rights clearance is asserted.
+Read the usage notice on first normal startup and in Setup. Manufacturer instructions and professional diagnostics remain essential; never perform actuator tests while riding. Observe reset failures and persistent interlocks. Error-free operation or universal vehicle compatibility is not claimed. The usage notice has not received legal review. The rights and licence review dated 31 December 2026 considers publication of the reviewed technical profile/DTC data and listed components with the added licence material reasonable. Inno Setup 6.7.4 permits commercial use. Microsoft WebView2 terms and SmartScreen/privacy disclosures are included in the package and consent; complete Inno-adapted is7z sources accompany the distribution. Name searches found no identical SDS Doctor result; earlier SDS marks create residual trademark risk. No worldwide trademark clearance or binding legal guarantee is claimed.
 
 [English wiki](https://github.com/Xbrrudi/SDS-Doctor/wiki/EN-Home) · [Installation](https://github.com/Xbrrudi/SDS-Doctor/wiki/EN-Installation) · [Troubleshooting](https://github.com/Xbrrudi/SDS-Doctor/wiki/EN-Troubleshooting). Complete bilingual Wiki content and PDF manuals are also included offline. Third-party notices: `THIRD-PARTY-NOTICES.md` and `licenses/`.
 

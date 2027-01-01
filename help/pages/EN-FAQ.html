@@ -1,4 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDS Doctor — EN-FAQ</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:1050px;margin:2rem auto;padding:0 1.5rem;color:#17283b;background:#fff}a{color:#1466bf}img{max-width:100%;height:auto}table{border-collapse:collapse;display:block;overflow:auto}td,th{border:1px solid #ccd5e0;padding:.4rem}pre{overflow:auto}header{border-bottom:2px solid #217ad7;padding-bottom:1rem}code{overflow-wrap:anywhere} @media(prefers-color-scheme:dark){body{background:#101b28;color:#e3edf8}a{color:#84bfff}}</style><header><a href="../index.html">SDS Doctor · Offline-Hilfe / Offline help</a></header><main><h1>FAQ</h1>
+<p><strong>SDS Doctor 0.1.23 – public Beta.</strong> Free compiled Windows application; application source stays private. <a href="https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23">Release and checksums</a>. Connect using a suitable <strong>USB-KKL interface</strong> or <strong>Bluetooth through suitable ELM327/Veepeak adapters providing a Windows serial SPP/COM port</strong>. This does not promise support for BLE-only devices without a serial port.</p>
+<p>The catalog contains <strong>84 ECU profiles</strong>, not 84 physically tested motorcycles. Additional Windows 10/11 systems and motorcycles are part of public Beta testing. Automated checks, recordings, owner reports and untested definitions remain distinguished. No additional physical actuator permissions.</p>
+<p><a href="https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe">Setup</a> · <a href="https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip">Portable</a> · <a href="https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt">SHA256</a> · <a href="https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf">Manual DE</a> · <a href="https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf">Manual EN</a></p>
+<hr>
 <p><a href="Home.html">Wiki</a> · <a href="DE-FAQ.html">Deutsch</a> · <a href="EN-Contributing.html">Previous: Contributing</a> · <a href="EN-Version-history.html">Next: Version history</a></p>
 <h3>Do I need Python or .NET on the diagnostic laptop?</h3>
 <p>Both Windows x64 editions include their .NET runtime and require no Python. The portable edition includes Fixed WebView2 for offline startup. Setup detects WebView2 Evergreen and, if necessary, installs the included Microsoft offline runtime. Preserve all package folders as described in Installation. The private development tree and older Python packages are different deliverables.</p>
@@ -43,7 +47,7 @@
 <h3>Why does navigation scroll in a small window?</h3>
 <p>Navigation scrolls separately only when all entries cannot fit in the remaining height. Copyright and support links remain visible at the bottom. The main content has one vertical scrolling area; wide tables may scroll horizontally.</p>
 <h3>Display sizes compared</h3>
-<p>Actual captures of running version 0.1.23, 1366 × 768. Source: synthetic SIMULATION recording; no connected vehicle.</p>
+<p>Actual captures of running version 0.1.23. WebView2 image area: 1264 × 821 pixels. Source: synthetic offline test workspace; no connected vehicle.</p>
 <p><img src="../../wiki/images/en-appearance-compact.png" alt="Compact"></p>
 <p><img src="../../wiki/images/en-appearance-normal.png" alt="Normal"></p>
 <p><img src="../../wiki/images/en-appearance-large.png" alt="Large"></p>
@@ -53,4 +57,6 @@
 <p>The owner reports a physical PAIR test on his 2007 Suzuki Intruder C90: audible valve operation and captured response telegrams. This is owner-reported evidence, not independent repeat vehicle validation of this Beta. A positive ACK is not independently verified mechanical reset. Unconfirmed reset is logged persistently and blocks further physical tests after restart and reconnection. Do not remove lock files to bypass this protection.</p>
 <h3>Why is P0135 not mapped to C45?</h3>
 <p>There is no supporting evidence for that mapping, so the C45 candidate was removed from P0135. P0135 (oxygen sensor heater) retains C44. P0130 (oxygen sensor circuit) retains the model-dependent C44/C45 candidates. The specific ECU remains decisive; candidates are not blanket vehicle confirmations.</p>
+<h3>Why must I agree again after updating?</h3>
+<p>Component terms and Microsoft SmartScreen disclosures have been completed. An earlier acknowledgement does not automatically cover the new text. Consent is separate from workshop permission. See <a href="EN-Copyright-and-licensing.html">Licensing</a>.</p>
 </main></html>

@@ -1,8 +1,16 @@
 # Installation, updates and removal
 
+**SDS Doctor 0.1.23 – public Beta.** Free compiled Windows application; application source stays private. [Release and checksums](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Connect using a suitable **USB-KKL interface** or **Bluetooth through suitable ELM327/Veepeak adapters providing a Windows serial SPP/COM port**. This does not promise support for BLE-only devices without a serial port.
+
+The catalog contains **84 ECU profiles**, not 84 physically tested motorcycles. Additional Windows 10/11 systems and motorcycles are part of public Beta testing. Automated checks, recordings, owner reports and untested definitions remain distinguished. No additional physical actuator permissions.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Manual DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+---
+
 [Wiki](Home.md) · [Deutsch](DE-Installation.md) · [Getting started](EN-Getting-started.md)
 
-SDS Doctor 0.1.23 is an internal acceptance candidate. **No approved public download yet.** After approval use only [official SDS Doctor releases](https://github.com/Xbrrudi/SDS-Doctor/releases) and check SHA256SUMS.txt. The compiled application is free of charge and closed source; users need no access to private development.
+SDS Doctor 0.1.23 is available as a public Beta. Use only [official SDS Doctor releases](https://github.com/Xbrrudi/SDS-Doctor/releases) and check SHA256SUMS.txt. The compiled application is free of charge and closed source; users need no access to private development.
 
 ## Requirements
 
@@ -10,7 +18,7 @@ Windows 10 22H2 x64 or Windows 11 x64 supporting .NET 10/WebView2; ARM64 and oth
 
 **No Python, Node.js, developer tools, separate .NET or internet is needed for installation, playback, vehicle management or PDF generation.** Both packages include self-contained .NET 10.0.16 and Fixed WebView2 159.0.4402.78. Setup also includes Microsoft's complete signed Evergreen offline installer. There is no online WebView2 bootstrapper.
 
-Clean Windows 10/11 systems with no network or installed runtimes have **not been practically accepted**, because no test VMs are available. A developer host or Actions runner does not replace those tests; public publication remains blocked.
+Clean Windows 10/11 systems with no network or installed runtimes have **not been practically accepted**, because no test VMs are available. A developer host or Actions runner does not replace those tests; additional systems are part of public Beta testing.
 
 ## Completely offline setup
 
@@ -106,3 +114,7 @@ The outer white icon corners are transparent, including the antialiased contour 
 Per-user uninstall offers explicit personal-data removal while retaining pending reset locks and migration backups. Machine-wide uninstall does not remove personal user profiles.
 
 Fresh Setup default: `C:\Program Files\SDS Doctor` (administrator rights). Existing installs keep their scope/directory; Portable requires no elevation.
+
+## Updated component terms, 31 December 2026
+
+Setup and first normal startup display the complete Microsoft component terms and SmartScreen/privacy disclosures. New consent version `2026-12-31.1` requires renewed agreement even after an earlier notice was accepted. Without agreement normal startup is cancelled. This grants no diagnostic write permissions. LGPL rights for is7z remain intact; sources and original terms are in the `licenses` folder.

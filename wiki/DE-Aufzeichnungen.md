@@ -1,5 +1,13 @@
 # Aufzeichnungen
 
+**SDS Doctor 0.1.23 – öffentliche Beta.** Kostenlose kompilierte Windows-Anwendung; Quellcode privat. [Release und Prüfsummen](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Verbindung über geeignetes **USB-KKL-Interface** oder **Bluetooth über geeignete ELM327-/Veepeak-Adapter mit seriellem Windows-SPP/COM-Port**. Reine BLE-Geräte ohne seriellen Port sind damit nicht zugesagt.
+
+Der Katalog enthält **84 ECU-Profile**, keine 84 praktisch geprüften Motorräder. Weitere Windows-10/11-Systeme und Motorräder werden während der öffentlichen Beta geprüft. Automatisierte Tests, Aufzeichnungen, Besitzerberichte und noch ungeprüfte Profile bleiben getrennt. Keine neuen realen Stellgliedfreigaben.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Handbuch DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+---
+
 [Wiki](Home.md) · [English](EN-Recordings.md) · [Zurück: Stellgliedtests](DE-Stellgliedtests.md) · [Weiter: Fehlerbehebung](DE-Fehlerbehebung.md)
 
 ## Live-Aufzeichnung erstellen
@@ -53,7 +61,7 @@ Die Steuerung bietet Abspielen/Pause, Einzelschritt, Von vorn und Alles auswerte
 
 [Wiki](Home.md) · [English](EN-Recordings.md) · [Zurück: Stellgliedtests](DE-Stellgliedtests.md) · [Weiter: Fehlerbehebung](DE-Fehlerbehebung.md)
 
-## Entwicklungsstand 0.1.23 (noch nicht abgenommen)
+## Funktionen 0.1.23 – weitere praktische Prüfung in der öffentlichen Beta
 Die lokale Fahrzeugdatenbank und Aufzeichnungsregeln befinden sich in Integration. Fahrzeuge dürfen dieselbe ECU-Kennung haben. Vor der Diagnose das richtige Fahrzeug auswählen. Grenzwerte gelten nur für tatsächlich gelieferte Messwerte; fehlende Werte lösen keinen Grenzwert aus. Regeln erzeugen ausschließlich Aufzeichnungen, keine Stellgliedbefehle. Vorlauf ist durch Zeit und Speicher begrenzt; ein Speicher- oder Warteschlangenfehler wird angezeigt. Bestehende manuelle Aufzeichnungen bleiben getrennt verfügbar. Vollständige Abnahmetests stehen noch aus.
 
 Volle Sitzungspuffer werden im Hintergrund archiviert, ohne den Adapter neu zu öffnen. Ein Schreibfehler wird im Programm angezeigt; der fehlgeschlagene Puffer bleibt zusätzlich im Arbeitsspeicher. Beim Beenden kann erneut gespeichert oder ein anderer Sicherungsordner gewählt werden. **Ohne Sicherung beenden** verwirft ausdrücklich noch ungesicherte Daten. Ein solcher Fehler ist keine Stromausfallgarantie: vor einem erzwungenen Prozessabbruch zuerst sichern.

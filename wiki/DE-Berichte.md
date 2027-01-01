@@ -1,5 +1,13 @@
 # Diagnoseberichte, PDF und Druck
 
+**SDS Doctor 0.1.23 – öffentliche Beta.** Kostenlose kompilierte Windows-Anwendung; Quellcode privat. [Release und Prüfsummen](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Verbindung über geeignetes **USB-KKL-Interface** oder **Bluetooth über geeignete ELM327-/Veepeak-Adapter mit seriellem Windows-SPP/COM-Port**. Reine BLE-Geräte ohne seriellen Port sind damit nicht zugesagt.
+
+Der Katalog enthält **84 ECU-Profile**, keine 84 praktisch geprüften Motorräder. Weitere Windows-10/11-Systeme und Motorräder werden während der öffentlichen Beta geprüft. Automatisierte Tests, Aufzeichnungen, Besitzerberichte und noch ungeprüfte Profile bleiben getrennt. Keine neuen realen Stellgliedfreigaben.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Handbuch DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+---
+
 Entwicklungsstand 0.1.23. Die native PDF-Erzeugung wird lokal mit WebView2 geprüft; ein bestandener PDF-Test ist kein Nachweis eines erfolgreichen Papierdrucks.
 
 Unter **Diagnosebericht** das Fahrzeug und die gewünschten Abschnitte auswählen: Fahrzeug und Quelle, Fehler und Status, aktuelle Messwerte, Freeze-Frames, Historie, Stellgliedereignisse, Aufzeichnungsvergleich und eigene Bemerkungen. Für einen Vergleich zuvor zwei Aufzeichnungen laden und den Vergleich erstellen. Die laufende Diagnose bzw. Wiedergabe liefert die übrigen aktuellen Diagnosedaten. Prüfen, ob das ausgewählte Fahrzeug zur tatsächlichen ECU-Kennung passt.

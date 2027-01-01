@@ -1,8 +1,16 @@
 # Installation, Updates und Deinstallation
 
+**SDS Doctor 0.1.23 – öffentliche Beta.** Kostenlose kompilierte Windows-Anwendung; Quellcode privat. [Release und Prüfsummen](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Verbindung über geeignetes **USB-KKL-Interface** oder **Bluetooth über geeignete ELM327-/Veepeak-Adapter mit seriellem Windows-SPP/COM-Port**. Reine BLE-Geräte ohne seriellen Port sind damit nicht zugesagt.
+
+Der Katalog enthält **84 ECU-Profile**, keine 84 praktisch geprüften Motorräder. Weitere Windows-10/11-Systeme und Motorräder werden während der öffentlichen Beta geprüft. Automatisierte Tests, Aufzeichnungen, Besitzerberichte und noch ungeprüfte Profile bleiben getrennt. Keine neuen realen Stellgliedfreigaben.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Handbuch DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+---
+
 [Wiki](Home.md) · [English](EN-Installation.md) · [Erste Schritte](DE-Erste-Schritte.md)
 
-SDS Doctor 0.1.23 ist ein interner Abnahmekandidat. **Noch kein öffentlich freigegebener Download.** Nach Freigabe ausschließlich [offizielle Releases von SDS Doctor](https://github.com/Xbrrudi/SDS-Doctor/releases) verwenden und SHA256SUMS.txt prüfen. Die kostenlose kompilierte Anwendung ist Closed Source; Benutzer benötigen keinen Zugriff auf die private Entwicklung.
+SDS Doctor 0.1.23 wird als öffentliche Beta bereitgestellt. Ausschließlich [offizielle Releases von SDS Doctor](https://github.com/Xbrrudi/SDS-Doctor/releases) verwenden und SHA256SUMS.txt prüfen. Die kostenlose kompilierte Anwendung ist Closed Source; Benutzer benötigen keinen Zugriff auf die private Entwicklung.
 
 ## Voraussetzungen
 
@@ -10,7 +18,7 @@ Windows 10 22H2 x64 oder Windows 11 x64 mit Unterstützung für .NET 10/WebView2
 
 **Kein Python, Node.js, Entwicklungswerkzeug, separates .NET oder Internet für Installation, Wiedergabe, Fahrzeugverwaltung und PDF nötig.** Beide Pakete enthalten self-contained .NET 10.0.16 und Fixed WebView2 159.0.4402.78. Setup enthält zusätzlich den vollständigen signierten Microsoft-Evergreen-Offlineinstaller. Kein WebView2-Onlinebootstrapper.
 
-Saubere Windows-10-/11-Systeme ohne Netz und ohne Laufzeiten sind bislang **nicht praktisch abgenommen**, weil keine Test-VMs verfügbar sind. Der Entwicklerhost und Actions ersetzen diese Prüfung nicht; öffentliche Veröffentlichung bleibt gesperrt.
+Saubere Windows-10-/11-Systeme ohne Netz und ohne Laufzeiten sind bislang **nicht praktisch abgenommen**, weil keine Test-VMs verfügbar sind. Der Entwicklerhost und Actions ersetzen diese Prüfung nicht; weitere Systeme werden während der öffentlichen Beta geprüft.
 
 ## Setup vollständig offline
 
@@ -104,3 +112,7 @@ Die äußeren weißen Icon-Ecken sind transparent, einschließlich geglätteter 
 [Migration bisheriger KradScan-Installationen](DE-Migration.md). Die stabile Installationsidentität bleibt erhalten; ein erzwungener Bereichswechsel wird abgelehnt. Anwenderdaten werden nicht verschoben. Vor dem Wechsel werden vorhandene Daten kopiert und anhand von SHA256 verifiziert; bei Fehlern bleiben Originaldaten und die bisherige Installation erhalten. Der normale Programmstart prüft die Sicherung ebenfalls. Bei einer systemweiten Neuinstallation verarbeitet der Installer keine Daten des erhöht gestarteten Kontos; persönliche Daten gehören dem jeweiligen später startenden Benutzer.
 
 Die benutzerbezogene Deinstallation kann persönliche Daten nach ausdrücklicher Auswahl entfernen; ausstehende Rückstellsperren und Migrationssicherungen bleiben erhalten. Die systemweite Deinstallation entfernt keine persönlichen Benutzerprofile.
+
+## Ergänzte Komponentenbedingungen 31.12.2026
+
+Setup und der erste normale Programmstart zeigen die vollständigen Microsoft-Komponentenbedingungen sowie SmartScreen-/Datenschutzhinweise. Die neue Zustimmungskennung `2026-12-31.1` erfordert auch bei zuvor bestätigter Version eine erneute Zustimmung. Ohne Zustimmung wird der normale Programmstart abgebrochen. Es werden dadurch keine Diagnose-Schreibrechte erteilt. LGPL-Rechte für is7z bleiben erhalten; Quellen und Originaltexte liegen im Ordner `licenses`.

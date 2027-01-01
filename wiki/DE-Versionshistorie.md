@@ -1,5 +1,13 @@
 # Versionshistorie
 
+**SDS Doctor 0.1.23 – öffentliche Beta.** Kostenlose kompilierte Windows-Anwendung; Quellcode privat. [Release und Prüfsummen](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Verbindung über geeignetes **USB-KKL-Interface** oder **Bluetooth über geeignete ELM327-/Veepeak-Adapter mit seriellem Windows-SPP/COM-Port**. Reine BLE-Geräte ohne seriellen Port sind damit nicht zugesagt.
+
+Der Katalog enthält **84 ECU-Profile**, keine 84 praktisch geprüften Motorräder. Weitere Windows-10/11-Systeme und Motorräder werden während der öffentlichen Beta geprüft. Automatisierte Tests, Aufzeichnungen, Besitzerberichte und noch ungeprüfte Profile bleiben getrennt. Keine neuen realen Stellgliedfreigaben.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Handbuch DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+---
+
 [Wiki](Home.md) · [English](EN-Version-history.md) · [Zurück: FAQ](DE-FAQ.md) · [Weiter: Copyright und Lizenzhinweise](DE-Copyright-und-Lizenzhinweise.md)
 
 Diese Übersicht beschreibt Benutzerfunktionen. Frühere Versionsangaben beruhen auf der vorhandenen Projektdokumentation; sie sind keine neue Fahrzeugvalidierung der C#-Portierung. SDS Doctor wird kostenlos als Closed-Source-Anwendung bereitgestellt. Version 0.1.21 ist vorerst ein lokaler Entwicklungs- und Abnahmestand, kein veröffentlichter GitHub-Release.
@@ -74,8 +82,12 @@ Die äußeren weißen Icon-Ecken sind transparent, einschließlich geglätteter 
 
 ## 0.1.23 - Umbenennung zu SDS Doctor
 
-Produkt, EXE, Installer, Portable, Updateziel und Dokumentation wurden konsistent umbenannt. Die Versionsnummer bleibt vor der ersten öffentlichen Freigabe gleich. Das abgenommene transparente Motiv bleibt bytegleich erhalten. Vorhandene Installationsidentität, Datenspeicher, Aufzeichnungsformate und Sicherheitsgrenzen bleiben kompatibel; der Übergang erhält eine geprüfte kopierende Sicherung. Alle aktuellen Programmabbildungen wurden mit der umbenannten Anwendung neu aufgenommen. Neu erstellte Offline-Handbücher enthalten den vollständigen Wiki-Inhalt. Praktische Fahrzeug- und saubere Windows-Offline-Abnahme sowie Rechteklärung bleiben offen.
+Produkt, EXE, Installer, Portable, Updateziel und Dokumentation wurden konsistent umbenannt. Die Versionsnummer bleibt vor der ersten öffentlichen Freigabe gleich. Das abgenommene transparente Motiv bleibt bytegleich erhalten. Vorhandene Installationsidentität, Datenspeicher, Aufzeichnungsformate und Sicherheitsgrenzen bleiben kompatibel; der Übergang erhält eine geprüfte kopierende Sicherung. Alle aktuellen Programmabbildungen wurden mit der umbenannten Anwendung neu aufgenommen. Neu erstellte Offline-Handbücher enthalten den vollständigen Wiki-Inhalt. Praktische Fahrzeug- und saubere Windows-Offline-Abnahme bleiben technische Aufgaben. Die Rechte-/Lizenzbewertung vom 31.12.2026 ist unten abgeschlossen dokumentiert.
 
 ## 0.1.23 – DTC Korrektur (31.12.2026)
 
 DTC-Korrektur vom 31.12.2026: Die unbelegte Kandidatenzuordnung P0135 → C45 wurde entfernt. P0135 → C44 sowie die modellabhängigen Kandidaten P0130 → C44/C45 bleiben erhalten. P0135 bezeichnet den Heizkreis der Lambdasonde Bank 1, Sensor 1; P0130 den zugehörigen Sensorkreis. Allgemeine C-Code-Kandidaten ersetzen keine Bestätigung für die konkrete ECU.
+
+## 0.1.23 – Abschluss der Rechteprüfung (31.12.2026)
+
+Die Rechte- und Lizenzprüfung vom 31.12.2026 bewertet die Veröffentlichung des geprüften technischen Profil-/DTC-Bestands und der benannten Komponenten mit den ergänzten Lizenzunterlagen als vertretbar. Inno Setup 6.7.4 erlaubt auch kommerzielle Nutzung. Microsoft-WebView2-Bedingungen und SmartScreen-/Datenschutzhinweise sind im Paket und in der Zustimmung enthalten; die vollständigen Inno-angepassten is7z-Quellen werden mitgeliefert. Die Namenssuche ergab keinen identischen Treffer für SDS Doctor; ältere SDS-Marken begründen ein verbleibendes Kennzeichenrisiko. Es wird keine weltweite Markenfreiheit oder anwaltliche Garantie behauptet.

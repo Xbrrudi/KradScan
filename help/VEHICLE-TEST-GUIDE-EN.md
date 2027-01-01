@@ -17,7 +17,7 @@ Only qualified people may carry out these checks, following the motorcycle and a
 13. C90 PAIR only through the existing workshop mode with every displayed safety prerequisite and explicit consent satisfied. Never extend the existing duration or enable other actuators. Qualified inspection must check activation, automatic reset attempt, displayed state and the actual mechanical final state. An ACK or audible change alone is insufficient. Stop on unresolved reset, preserve the journal and obtain expert clarification. Never remove lock markers to bypass protection.
 14. Print multipage A4 reports in both languages on an actual printer. Check tables, charts, numbering, headers/footers, vehicle identity and correct source. Reports and single-vehicle exports must contain no unrelated vehicles.
 15. Test upgrading with existing vehicles, fault/freeze history, rules, reports, settings and recordings; compare the complete inventory. Test uninstall with retained data and separately explicit deletion using copies, then reinstall. Shared drivers/runtimes and pending reset locks must survive.
-16. Record results and open issues in the acceptance report. Captures can contain VIN, registration plates, paths and timestamps; review before voluntarily sharing. Application publication remains blocked until the owner's explicit final approval.
+16. Record results and open issues in the acceptance report. Captures can contain VIN, registration plates, paths and timestamps; review before voluntarily sharing. Public Beta 0.1.23 is owner-approved; the vehicle checks above remain further Beta work.
 
 ## Existing workshop mode and evidence boundary
 

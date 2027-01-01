@@ -17,7 +17,7 @@ Nur fachkundig und nach Fahrzeug-/Adapterhandbuch durchführen. Diese Anleitung 
 13. C90-PAIR ausschließlich im bereits vorhandenen Werkstattmodus und bei vollständig erfüllten angezeigten Sicherheitsbedingungen/Zustimmung. Den bestehenden Test niemals verlängern oder andere Aktoren freigeben. Aktivierung, automatischen Rückstellversuch, sichtbaren Status und tatsächlichen mechanischen Endzustand fachlich prüfen. ACK/hörbarer Wechsel allein genügt nicht. Bei offener Rückstellung stoppen, Journal sichern und fachlich klären; Sperrmarker niemals zur Umgehung löschen.
 14. PDF-Bericht beider Sprachen auf tatsächlichem Drucker mehrseitig A4 prüfen: Tabellen, Charts, Seitennummern, Kopf/Fuß, Fahrzeugdaten und korrekte Quelle. Keine fremden Fahrzeugeinträge im Bericht/Einzelfahrzeugexport.
 15. Update mit vorhandenen Fahrzeugen, Fehler-/Freeze-Historien, Regeln, Berichten, Einstellungen und Aufnahmen testen; vollständigen Bestand vergleichen. Deinstallation Behalten und separat Löschen auf Kopien prüfen, anschließend Neuinstallation. Gemeinsame Treiber/Runtimes und offene Sperren müssen erhalten bleiben.
-16. Ergebnisse und offene Punkte im Abnahmebericht erfassen. Logs können VIN/Kennzeichen/Pfade/Zeitangaben enthalten; nur nach Prüfung freiwillig weitergeben. Öffentliche Veröffentlichung bleibt bis zur ausdrücklichen Schlussfreigabe gesperrt.
+16. Ergebnisse und offene Punkte im Abnahmebericht erfassen. Logs können VIN/Kennzeichen/Pfade/Zeitangaben enthalten; nur nach Prüfung freiwillig weitergeben. Die öffentliche Beta 0.1.23 ist freigegeben; die folgenden Fahrzeugprüfungen bleiben weitere Beta-Arbeit.
 
 
 ## Public Beta: Werkstatt-Testmodus

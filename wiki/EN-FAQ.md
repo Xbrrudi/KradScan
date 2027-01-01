@@ -1,5 +1,13 @@
 # FAQ
 
+**SDS Doctor 0.1.23 – public Beta.** Free compiled Windows application; application source stays private. [Release and checksums](https://github.com/Xbrrudi/SDS-Doctor/releases/tag/v0.1.23). Connect using a suitable **USB-KKL interface** or **Bluetooth through suitable ELM327/Veepeak adapters providing a Windows serial SPP/COM port**. This does not promise support for BLE-only devices without a serial port.
+
+The catalog contains **84 ECU profiles**, not 84 physically tested motorcycles. Additional Windows 10/11 systems and motorcycles are part of public Beta testing. Automated checks, recordings, owner reports and untested definitions remain distinguished. No additional physical actuator permissions.
+
+[Setup](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Setup-win-x64.exe) · [Portable](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Portable-win-x64.zip) · [SHA256](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SHA256SUMS.txt) · [Manual DE](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-DE.pdf) · [Manual EN](https://github.com/Xbrrudi/SDS-Doctor/releases/download/v0.1.23/SDS-Doctor-0.1.23-Handbuch-EN.pdf)
+
+---
+
 [Wiki](Home.md) · [Deutsch](DE-FAQ.md) · [Previous: Contributing](EN-Contributing.md) · [Next: Version history](EN-Version-history.md)
 
 ### Do I need Python or .NET on the diagnostic laptop?
@@ -89,7 +97,7 @@ Navigation scrolls separately only when all entries cannot fit in the remaining 
 
 ### Display sizes compared
 
-Actual captures of running version 0.1.23, 1366 × 768. Source: synthetic SIMULATION recording; no connected vehicle.
+Actual captures of running version 0.1.23. WebView2 image area: 1264 × 821 pixels. Source: synthetic offline test workspace; no connected vehicle.
 
 ![Compact](images/en-appearance-compact.png)
 
@@ -109,3 +117,7 @@ The owner reports a physical PAIR test on his 2007 Suzuki Intruder C90: audible 
 ### Why is P0135 not mapped to C45?
 
 There is no supporting evidence for that mapping, so the C45 candidate was removed from P0135. P0135 (oxygen sensor heater) retains C44. P0130 (oxygen sensor circuit) retains the model-dependent C44/C45 candidates. The specific ECU remains decisive; candidates are not blanket vehicle confirmations.
+
+### Why must I agree again after updating?
+
+Component terms and Microsoft SmartScreen disclosures have been completed. An earlier acknowledgement does not automatically cover the new text. Consent is separate from workshop permission. See [Licensing](EN-Copyright-and-licensing.md).

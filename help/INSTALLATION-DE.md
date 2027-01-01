@@ -2,7 +2,7 @@
 
 [Wiki](../wiki/Home.md) · [English](../wiki/EN-Installation.md) · [Erste Schritte](../wiki/DE-Erste-Schritte.md)
 
-SDS Doctor 0.1.23 ist ein interner Abnahmekandidat. **Noch kein öffentlich freigegebener Download.** Nach Freigabe ausschließlich [offizielle Releases von SDS Doctor](https://github.com/Xbrrudi/SDS-Doctor/releases) verwenden und SHA256SUMS.txt prüfen. Die kostenlose kompilierte Anwendung ist Closed Source; Benutzer benötigen keinen Zugriff auf die private Entwicklung.
+SDS Doctor 0.1.23 wird als öffentliche Beta bereitgestellt. Ausschließlich [offizielle Releases von SDS Doctor](https://github.com/Xbrrudi/SDS-Doctor/releases) verwenden und SHA256SUMS.txt prüfen. Die kostenlose kompilierte Anwendung ist Closed Source; Benutzer benötigen keinen Zugriff auf die private Entwicklung.
 
 ## Voraussetzungen
 
@@ -10,7 +10,7 @@ Windows 10 22H2 x64 oder Windows 11 x64 mit Unterstützung für .NET 10/WebView2
 
 **Kein Python, Node.js, Entwicklungswerkzeug, separates .NET oder Internet für Installation, Wiedergabe, Fahrzeugverwaltung und PDF nötig.** Beide Pakete enthalten self-contained .NET 10.0.16 und Fixed WebView2 159.0.4402.78. Setup enthält zusätzlich den vollständigen signierten Microsoft-Evergreen-Offlineinstaller. Kein WebView2-Onlinebootstrapper.
 
-Saubere Windows-10-/11-Systeme ohne Netz und ohne Laufzeiten sind bislang **nicht praktisch abgenommen**, weil keine Test-VMs verfügbar sind. Der Entwicklerhost und Actions ersetzen diese Prüfung nicht; öffentliche Veröffentlichung bleibt gesperrt.
+Saubere Windows-10-/11-Systeme ohne Netz und ohne Laufzeiten sind bislang **nicht praktisch abgenommen**, weil keine Test-VMs verfügbar sind. Der Entwicklerhost und Actions ersetzen diese Prüfung nicht; weitere Systeme werden während der öffentlichen Beta geprüft.
 
 ## Setup vollständig offline
 
@@ -104,3 +104,7 @@ Die äußeren weißen Icon-Ecken sind transparent, einschließlich geglätteter 
 [Migration bisheriger KradScan-Installationen](../wiki/DE-Migration.md). Die stabile Installationsidentität bleibt erhalten; ein erzwungener Bereichswechsel wird abgelehnt. Anwenderdaten werden nicht verschoben. Vor dem Wechsel werden vorhandene Daten kopiert und anhand von SHA256 verifiziert; bei Fehlern bleiben Originaldaten und die bisherige Installation erhalten. Der normale Programmstart prüft die Sicherung ebenfalls. Bei einer systemweiten Neuinstallation verarbeitet der Installer keine Daten des erhöht gestarteten Kontos; persönliche Daten gehören dem jeweiligen später startenden Benutzer.
 
 Die benutzerbezogene Deinstallation kann persönliche Daten nach ausdrücklicher Auswahl entfernen; ausstehende Rückstellsperren und Migrationssicherungen bleiben erhalten. Die systemweite Deinstallation entfernt keine persönlichen Benutzerprofile.
+
+## Ergänzte Komponentenbedingungen 31.12.2026
+
+Setup und der erste normale Programmstart zeigen die vollständigen Microsoft-Komponentenbedingungen sowie SmartScreen-/Datenschutzhinweise. Die neue Zustimmungskennung `2026-12-31.1` erfordert auch bei zuvor bestätigter Version eine erneute Zustimmung. Ohne Zustimmung wird der normale Programmstart abgebrochen. Es werden dadurch keine Diagnose-Schreibrechte erteilt. LGPL-Rechte für is7z bleiben erhalten; Quellen und Originaltexte liegen im Ordner `licenses`.
